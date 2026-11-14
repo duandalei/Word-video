@@ -7,3 +7,6 @@ desktop.ini
 # Scratch screenshots and test pages
 /_*.html
 /_*.png
+
+# Local learning notes
+/project-learning/
