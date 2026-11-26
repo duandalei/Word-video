@@ -1,0 +1,390 @@
+/* L5 Go away mosquito — 由 l5-go-away-mosquito.html 移植
+   原版用内联 SVG 人体图；小程序 WXML 无法渲染 SVG，这里用词表自带的
+   emoji 作主图，保留每个部位的专属动作与配色。 */
+
+page{
+  --bg:#F5FBF7;
+  --bg-glow:#DCEFE2;
+  --surface:#FFFFFF;
+  --surface-2:#EDF8F1;
+  --ink:#1E2A23;
+  --ink-soft:#6C8175;
+  --line:#D6E8DD;
+  --accent:#4C9A7A;
+  --accent-ink:#2E7458;
+  --accent-soft:rgba(76,154,122,.16);
+  --shadow:0 20px 44px -22px rgba(34,84,58,.38), 0 2px 6px rgba(34,84,58,.06);
+  --r-card:26px;
+  --r-ctl:16px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Nunito',system-ui,-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  font-size:15px;
+  -webkit-tap-highlight-color:transparent;
+}
+
+@media (prefers-color-scheme: dark){
+  page{
+    --bg:#101613;
+    --bg-glow:#18251E;
+    --surface:#18211C;
+    --surface-2:#202B25;
+    --ink:#EFF8F1;
+    --ink-soft:#9BB2A5;
+    --line:#2D3D34;
+    --accent-ink:var(--accent);
+    --accent-soft:rgba(76,154,122,.22);
+    --shadow:0 20px 44px -22px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.45);
+  }
+}
+
+.app{
+  --accent-ink:var(--accent-deep);
+  min-height:100vh;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+  background:
+    radial-gradient(900px 420px at 50% -8%, var(--bg-glow), transparent 72%),
+    var(--bg);
+}
+
+@media (prefers-color-scheme: dark){
+  .app{--accent-ink:var(--accent)}
+  .app .btn.primary,
+  .app .coach{color:#131218}
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.head{display:flex;align-items:flex-end;justify-content:flex-end;gap:12px;padding-inline:4px}
+.prog{
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:1px;
+  color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+  padding-bottom:4px;
+  white-space:nowrap;
+}
+
+/* ── Word rail ──────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:inherit;
+  font-weight:900;
+  font-size:14px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 13px;
+  min-height:40px;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--ink-soft);
+  transition:transform .16s ease, color .16s ease, background .16s ease, border-color .16s ease;
+}
+.chip-hover{border-color:var(--chip-c,var(--accent));color:var(--ink);transform:translateY(-1px)}
+.chip.on{
+  background:var(--chip-c,var(--accent));
+  border-color:var(--chip-c,var(--accent));
+  color:#fff;
+  box-shadow:0 10px 20px -12px var(--chip-c,var(--accent));
+}
+.chip .em{font-size:15px;line-height:1}
+
+/* ── Stage card ─────────────────────────────────────── */
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:16px 16px 22px;
+  border:1.5px solid var(--line);
+  border-radius:var(--r-card);
+  background:
+    radial-gradient(460px 190px at 50% -40px, var(--accent-soft), transparent 72%),
+    var(--surface);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card.enter{animation:cardIn .42s cubic-bezier(.22,1.2,.42,1) both}
+@keyframes cardIn{from{opacity:.35;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+
+/* body-map stage */
+.art-wrap{
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:clamp(156px,28vh,236px);
+}
+.glow{
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.18;
+  filter:blur(40px);
+  transition:background .3s ease;
+}
+.art{
+  position:relative;
+  font-size:calc(clamp(74px,19vw,118px) * var(--art-scale,1));
+  line-height:1;
+  user-select:none;
+  -webkit-user-select:none;
+  filter:drop-shadow(0 16px 20px rgba(40,80,58,.18));
+  transform-origin:50% 62%;
+  transition:filter .2s ease;
+}
+
+/* one motion per stop */
+.art.anim-buzz{animation:buzz 1.8s ease-in-out 2}
+@keyframes buzz{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  20%{transform:translate(-22px,-14px) rotate(-8deg)}
+  40%{transform:translate(18px,-24px) rotate(6deg)}
+  60%{transform:translate(-12px,-6px) rotate(-4deg)}
+  80%{transform:translate(10px,-18px) rotate(3deg)}
+}
+.art.anim-bite{transform-origin:50% 70%;animation:bite 1s ease-in-out 2}
+@keyframes bite{
+  0%,100%{transform:scale(1) rotate(0)}
+  16%{transform:scale(1.08,.94) rotate(-2deg)}
+  32%{transform:scale(.95,1.05) rotate(2deg)}
+  52%{transform:scale(1.03,.98) rotate(-1deg)}
+}
+.art.anim-drip{animation:drip 1.6s ease-in-out 2}
+@keyframes drip{
+  0%,100%{transform:translateY(0) scale(1)}
+  45%{transform:translateY(10px) scale(1.08,.94)}
+  70%{transform:translateY(3px) scale(.98,1.02)}
+}
+.art.anim-trust{animation:trust 2s ease-in-out 2}
+@keyframes trust{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 16px 20px rgba(40,80,58,.18))}
+  50%{transform:scale(1.08);filter:drop-shadow(0 0 26px rgba(76,154,122,.8))}
+}
+
+/* body-part motions（原版作用在 SVG 分组上，这里作用在 emoji 主图） */
+.art.anim-body{animation:bodySway 1.8s ease-in-out 2}
+@keyframes bodySway{
+  0%,100%{transform:rotate(0)}
+  30%{transform:rotate(-1.5deg)}
+  60%{transform:rotate(1.5deg)}
+}
+.art.anim-head{animation:headBob 1.2s ease-in-out 2}
+@keyframes headBob{
+  0%,100%{transform:translateY(0) rotate(0)}
+  30%{transform:translateY(-4px) rotate(-5deg)}
+  65%{transform:translateY(1px) rotate(4deg)}
+}
+.art.anim-nose{animation:noseWiggle 1.2s ease-in-out 2}
+@keyframes noseWiggle{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-3deg)}
+  50%{transform:rotate(3deg)}
+  75%{transform:rotate(-1deg)}
+}
+.art.anim-chin{transform-origin:50% 80%;animation:chinNod 1.3s ease-in-out 2}
+@keyframes chinNod{
+  0%,100%{transform:rotate(0)}
+  30%{transform:rotate(6deg)}
+  60%{transform:rotate(-2deg)}
+}
+.art.anim-shoulder{animation:shrug 1.2s ease-in-out 2}
+@keyframes shrug{
+  0%,100%{transform:translateY(0)}
+  35%{transform:translateY(-5px)}
+  65%{transform:translateY(1px)}
+}
+.art.anim-arm{transform-origin:50% 5%;animation:armWave 1.2s ease-in-out 2}
+@keyframes armWave{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-18deg)}
+  50%{transform:rotate(10deg)}
+  75%{transform:rotate(-12deg)}
+}
+.art.anim-hand{animation:handWave 1s ease-in-out 2}
+@keyframes handWave{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-18deg)}
+  50%{transform:rotate(14deg)}
+  75%{transform:rotate(-8deg)}
+}
+.art.anim-knee{transform-origin:50% 0%;animation:kneeBend 1.2s ease-in-out 2}
+@keyframes kneeBend{
+  0%,100%{transform:rotate(0)}
+  30%{transform:rotate(-8deg)}
+  60%{transform:rotate(4deg)}
+}
+.art.anim-feet{animation:footTap 1s ease-in-out 2}
+@keyframes footTap{
+  0%,100%{transform:translateY(0)}
+  40%{transform:translateY(-6px)}
+  60%{transform:translateY(0)}
+}
+.art.anim-toe{transform-origin:20% 50%;animation:toeWiggle 1s ease-in-out 2}
+@keyframes toeWiggle{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-5deg)}
+  50%{transform:rotate(4deg)}
+  75%{transform:rotate(-2deg)}
+}
+.art.anim-bottom{animation:shortsPulse 1.4s ease-in-out 2}
+@keyframes shortsPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+.art.anim-between{animation:guardPulse 1.6s ease-in-out 2}
+@keyframes guardPulse{
+  0%,100%{transform:scale(1);opacity:.55}
+  50%{transform:scale(1.08);opacity:1}
+}
+
+/* small companion */
+.art-sm{
+  position:absolute;
+  right:12%;
+  top:16%;
+  line-height:1;
+  transform-origin:50% 60%;
+  filter:drop-shadow(0 8px 10px rgba(40,80,58,.16));
+}
+.art-sm-em{font-size:44px}
+.art-sm-label{
+  position:absolute;
+  left:50%;top:100%;
+  transform:translateX(-50%);
+  font-family:'Nunito',sans-serif;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+
+/* particles */
+.fx{
+  position:absolute;
+  top:0;right:0;bottom:0;left:0;
+  pointer-events:none;
+}
+.fx-item{
+  --dx:0px;
+  --dy:-80px;
+  --rot:0deg;
+  position:absolute;
+  left:50%;top:52%;
+  font-style:normal;
+  font-size:24px;
+  line-height:1;
+  opacity:0;
+  animation:fxUp .95s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes fxUp{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}
+}
+
+/* ── Word meta ──────────────────────────────────────── */
+.meta{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:6px 4px 10px;
+  text-align:center;
+  font-weight:700;
+  color:var(--ink-soft);
+}
+.meta .w{
+  font-family:'Baloo 2','Nunito',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(26px,6vw,38px);
+  line-height:1.2;
+  color:var(--accent-ink);
+}
+.meta .ipa{font-size:14px;letter-spacing:.4px}
+.meta .cn{
+  font-size:14px;
+  font-weight:900;
+  padding:4px 11px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+}
+
+/* ── Controls ───────────────────────────────────────── */
+.ctrls{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.btn{
+  font-family:inherit;
+  font-weight:900;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:48px;
+  padding:0 18px;
+  border:1.5px solid var(--line);
+  border-radius:var(--r-ctl);
+  background:var(--surface);
+  color:var(--ink);
+  transition:transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.btn-hover{transform:scale(.975)}
+.btn.primary{
+  background:var(--accent-ink);
+  border-color:var(--accent-ink);
+  color:#fff;
+  box-shadow:0 12px 24px -14px var(--accent-ink);
+}
+.btn.icon{padding:0 15px;font-size:19px}
+.btn.on{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+
+/* ── Coach mark ─────────────────────────────────────── */
+.coach{
+  position:absolute;
+  left:50%;bottom:-4px;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:var(--accent-ink);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:900;
+  white-space:nowrap;
+  box-shadow:0 14px 26px -14px rgba(0,0,0,.6);
+  animation:coachIn .5s .35s both;
+  z-index:5;
+}
+.coach .hand{display:inline-block;font-size:17px;animation:tap 1.1s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+@keyframes coachIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media (max-width:420px){
+  .app{--r-card:22px}
+  .chip{font-size:13px;padding:8px 11px}
+  .meta .w{font-size:clamp(24px,7vw,30px)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  view,text{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.06s !important}
+  .fx{display:none}
+}

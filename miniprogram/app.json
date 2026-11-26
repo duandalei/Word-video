@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/l10/l10"
+  ],
+  "subpackages": [
+    { "root": "pkg-l9", "pages": ["pages/l9/l9"] },
+    { "root": "pkg-l8", "pages": ["pages/l8/l8"] },
+    { "root": "pkg-l7", "pages": ["pages/l7/l7"] },
+    { "root": "pkg-l6", "pages": ["pages/l6/l6"] },
+    { "root": "pkg-l5", "pages": ["pages/l5/l5"] },
+    { "root": "pkg-l3", "pages": ["pages/l3/l3"] },
+    { "root": "pkg-l2", "pages": ["pages/l2/l2"] },
+    { "root": "pkg-l1", "pages": ["pages/l1/l1"] },
+    { "root": "pkg-zoo", "pages": ["pages/zoo/zoo"] }
+  ],
+  "window": {
+    "navigationBarTitleText": "单词动画",
+    "navigationBarBackgroundColor": "#F5F2FB",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F2FB",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

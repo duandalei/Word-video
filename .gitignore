@@ -10,3 +10,6 @@ desktop.ini
 
 # Local learning notes
 /project-learning/
+
+# WeChat DevTools per-user config
+/miniprogram/project.private.config.json

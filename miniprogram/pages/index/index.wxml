@@ -1,0 +1,27 @@
+<view class="shelf">
+  <view class="hero">
+    <view class="hero-title">单词动画</view>
+    <view class="hero-sub">点一点，边看边听</view>
+  </view>
+
+  <view class="list">
+    <view
+      wx:for="{{lessons}}"
+      wx:key="id"
+      class="lesson {{item.ready ? '' : 'soon'}}"
+      data-i="{{index}}"
+      bindtap="openLesson"
+      hover-class="lesson-hover"
+      hover-stay-time="80"
+    >
+      <view class="emoji">{{item.emoji}}</view>
+      <view class="info">
+        <view class="title">{{item.title}}</view>
+        <view class="sub">{{item.cn}} · {{item.count}} 个词</view>
+      </view>
+      <view class="go {{item.ready ? '' : 'soon'}}">{{item.ready ? '›' : '待做'}}</view>
+    </view>
+  </view>
+
+  <view class="foot">共 10 个故事 · {{total}} 个单词</view>
+</view>

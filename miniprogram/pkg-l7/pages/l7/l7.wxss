@@ -1,0 +1,449 @@
+/* L7 Five little ducks — 由网页版 l7-five-little-ducks.html 移植 */
+
+page{
+  --bg:#F2F7F0;
+  --bg-glow:#DCEDD6;
+  --surface:#FFFDF6;
+  --surface-2:#EAF3E4;
+  --ink:#22352A;
+  --ink-soft:#71866F;
+  --line:#D6E3CF;
+  --accent:#2F9E8F;
+  --accent-deep:#176E62;
+  --accent-ink:var(--accent-deep);
+  --accent-soft:rgba(47,158,143,.16);
+  --shadow:0 20px 44px -22px rgba(36,82,54,.35), 0 2px 6px rgba(36,82,54,.06);
+  --r-card:26px;
+  --r-ctl:16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  page{
+    --bg:#0F1713;
+    --bg-glow:#16291E;
+    --surface:#18231C;
+    --surface-2:#1F2D24;
+    --ink:#EEF7E9;
+    --ink-soft:#9DB3A2;
+    --line:#2C3E31;
+    --accent-ink:var(--accent);
+    --accent-soft:rgba(47,158,143,.22);
+    --shadow:0 20px 44px -22px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+}
+
+view,text,button,image{box-sizing:border-box}
+
+.app{
+  /* 每课词色通过内联样式设在 .app 上，派生色必须在这里重算 */
+  --accent-ink:var(--accent-deep);
+  min-height:100vh;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+  background:
+    radial-gradient(900px 420px at 50% -8%, var(--bg-glow), transparent 72%),
+    var(--bg);
+}
+
+@media (prefers-color-scheme: dark){
+  .app{--accent-ink:var(--accent)}
+  .app .btn.primary,
+  .app .coach{color:#131218}
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.head{display:flex;align-items:flex-end;justify-content:flex-end;gap:12px;padding-inline:4px}
+.prog{
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:1px;
+  color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+  padding-bottom:4px;
+  white-space:nowrap;
+}
+
+/* ── Word rail ──────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:inherit;
+  font-weight:900;
+  font-size:14px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:9px 13px;
+  min-height:40px;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--ink-soft);
+  transition:transform .16s ease, color .16s ease, background .16s ease, border-color .16s ease;
+}
+.chip-hover{border-color:var(--chip-c,var(--accent));color:var(--ink);transform:translateY(-2px)}
+.chip.on{
+  background:var(--chip-c,var(--accent));
+  border-color:var(--chip-c,var(--accent));
+  color:#fff;
+  box-shadow:0 10px 20px -12px var(--chip-c,var(--accent));
+}
+.chip .em{font-size:15px;line-height:1}
+
+/* ── Stage card ─────────────────────────────────────── */
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:16px 16px 22px;
+  border:1.5px solid var(--line);
+  border-radius:var(--r-card);
+  background:
+    radial-gradient(460px 190px at 50% -40px, var(--accent-soft), transparent 72%),
+    var(--surface);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card.enter{animation:cardIn .42s cubic-bezier(.22,1.2,.42,1) both}
+@keyframes cardIn{from{opacity:.35;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+
+/* pond stage */
+.art-wrap{
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:clamp(156px,26vh,212px);
+  isolation:isolate;
+}
+.glow{
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.18;
+  filter:blur(40px);
+  transition:background .3s ease;
+  z-index:0;
+}
+.sun{
+  position:absolute;
+  top:8px;right:13%;
+  width:46px;height:46px;
+  border-radius:50%;
+  background:#F1C24E;
+  box-shadow:0 0 0 10px rgba(241,194,78,.18), 0 12px 24px rgba(130,99,32,.12);
+  opacity:.85;
+  z-index:1;
+}
+.hills{
+  position:absolute;
+  left:-8%;right:-8%;bottom:44px;
+  height:78px;
+  pointer-events:none;
+  z-index:1;
+}
+.hills view{
+  position:absolute;
+  bottom:0;
+  border-radius:50% 50% 0 0;
+  background:var(--accent-soft);
+  transition:background .3s ease;
+}
+.hills view:nth-child(1){left:2%;width:64%;height:64px}
+.hills view:nth-child(2){right:0;width:56%;height:48px;opacity:.7}
+.pond{
+  position:absolute;
+  left:-10%;right:-10%;bottom:0;
+  height:58px;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+.pond view{
+  position:absolute;
+  left:-5%;
+  width:110%;
+  height:32px;
+  border-radius:50%;
+  background:var(--accent-soft);
+  filter:blur(1px);
+  transition:background .3s ease;
+}
+.pond view:nth-child(1){top:8px;animation:pondA 7s ease-in-out infinite alternate}
+.pond view:nth-child(2){top:24px;opacity:.72;animation:pondB 9s ease-in-out infinite alternate}
+.pond view:nth-child(3){top:2px;left:16%;width:64%;opacity:.45;animation:pondB 6s ease-in-out infinite alternate-reverse}
+@keyframes pondA{from{transform:translateX(-2%) scaleX(1)}to{transform:translateX(3%) scaleX(1.04)}}
+@keyframes pondB{from{transform:translateX(2%) scaleX(1.03)}to{transform:translateX(-3%) scaleX(1)}}
+.reed{
+  position:absolute;
+  bottom:38px;
+  z-index:2;
+  font-size:30px;
+  line-height:1;
+  opacity:.7;
+  filter:drop-shadow(0 6px 8px rgba(32,66,45,.12));
+  animation:reedSway 4.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.reed.l{left:5%;transform-origin:50% 100%}
+@keyframes reedSway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+
+.art{
+  position:relative;
+  z-index:3;
+  font-family:'Baloo 2','Nunito',system-ui,sans-serif;
+  font-weight:800;
+  font-size:calc(clamp(74px,19vw,118px) * var(--art-scale,1));
+  line-height:1;
+  user-select:none;
+  filter:drop-shadow(0 16px 20px rgba(32,66,45,.22));
+  transform-origin:50% 62%;
+  transition:filter .2s ease;
+}
+.art-sm{
+  position:absolute;
+  right:12%;
+  bottom:11%;
+  z-index:4;
+  line-height:1;
+  transform-origin:50% 60%;
+  filter:drop-shadow(0 8px 10px rgba(32,66,45,.18));
+  animation:companionFloat 3.2s ease-in-out infinite;
+}
+.art-sm-em{
+  font-size:40px;
+}
+.art-sm-label{
+  position:absolute;
+  left:50%;top:100%;
+  transform:translateX(-50%);
+  font-family:'Nunito',sans-serif;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+@keyframes companionFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-5px) rotate(2deg)}
+}
+
+/* one motion per stop: waddle off, glide over hills, drift far away,
+   come back, splash in the pond, a compass quest, hatch, a small
+   flock, a lotus opening, a leaf swaying, and a counting bounce */
+.art.anim-waddle{transform-origin:50% 88%;animation:waddle 1.2s ease-in-out 2}
+@keyframes waddle{
+  0%,100%{transform:rotate(0) translate(0,0)}
+  15%{transform:rotate(-8deg) translate(-8px,-3px)}
+  30%{transform:rotate(0) translate(0,0)}
+  45%{transform:rotate(8deg) translate(8px,-3px)}
+  60%{transform:rotate(0) translate(0,0)}
+  75%{transform:rotate(-5deg) translate(-4px,-2px)}
+  90%{transform:rotate(3deg)}
+}
+.art.anim-glide{animation:hillGlide 1.7s ease-in-out 2}
+@keyframes hillGlide{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  30%{transform:translate(16px,-12px) rotate(-3deg)}
+  60%{transform:translate(36px,-22px) rotate(3deg)}
+  82%{transform:translate(12px,-6px)}
+}
+.art.anim-drift{animation:farDrift 2s ease-in-out 2}
+@keyframes farDrift{
+  0%,100%{transform:translate(0,0) scale(1);opacity:1}
+  35%{transform:translate(26px,-16px) scale(.86);opacity:1}
+  65%{transform:translate(48px,-32px) scale(.64);opacity:.55}
+  80%{transform:translate(0,0) scale(1);opacity:1}
+}
+.art.anim-return{animation:comeBack 1.6s cubic-bezier(.3,1.1,.4,1) 2}
+@keyframes comeBack{
+  0%{transform:translateX(46px) rotate(6deg);opacity:.35}
+  45%{transform:translateX(-16px) rotate(-4deg);opacity:1}
+  70%{transform:translateX(6px)}
+  85%{transform:translateX(-2px)}
+  100%{transform:none;opacity:1}
+}
+.art.anim-splash{animation:pondSplash 1.25s ease-in-out 2}
+@keyframes pondSplash{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  18%{transform:translateY(16px) scale(1.08,.86)}
+  40%{transform:translateY(-13px) scale(.94,1.08)}
+  62%{transform:translateY(4px) scale(1.03,.97)}
+  80%{transform:translateY(-3px)}
+}
+.art.anim-quest{animation:compassTurn 1.5s ease-in-out 2}
+@keyframes compassTurn{
+  0%,100%{transform:rotate(0) scale(1)}
+  15%{transform:rotate(-14deg) scale(1.04)}
+  35%{transform:rotate(12deg) scale(1.02)}
+  55%{transform:rotate(-8deg)}
+  75%{transform:rotate(5deg) scale(1.03)}
+  90%{transform:rotate(-2deg)}
+}
+.art.anim-hatch{animation:hatchPop 1.15s cubic-bezier(.25,1.3,.4,1) 2}
+@keyframes hatchPop{
+  0%{transform:scale(.55) rotate(-8deg);opacity:.35}
+  55%{transform:scale(1.18) rotate(3deg);opacity:1}
+  75%{transform:scale(.94) rotate(-1deg)}
+  90%{transform:scale(1.03)}
+  100%{transform:scale(1)}
+}
+.art.anim-flock{animation:flockBob 1.2s ease-in-out 2}
+@keyframes flockBob{
+  0%,100%{transform:translateY(0) rotate(0)}
+  20%{transform:translateY(-14px) rotate(-4deg)}
+  40%{transform:translateY(0) rotate(0)}
+  55%{transform:translateY(-9px) rotate(3deg)}
+  70%{transform:translateY(0) rotate(0)}
+  85%{transform:translateY(-4px)}
+}
+.art.anim-bloom{animation:lotusBloom 1.6s cubic-bezier(.25,1.2,.4,1) 2}
+@keyframes lotusBloom{
+  0%{transform:scale(.5) rotate(-12deg);opacity:.35}
+  55%{transform:scale(1.16) rotate(4deg);opacity:1}
+  75%{transform:scale(.96) rotate(-1deg)}
+  90%{transform:scale(1.03)}
+  100%{transform:scale(1)}
+}
+.art.anim-leaf{animation:leafSway 2.2s ease-in-out 2}
+@keyframes leafSway{
+  0%,100%{transform:rotate(-4deg) translateY(0)}
+  30%{transform:rotate(4deg) translateY(-6px)}
+  60%{transform:rotate(-3deg) translateY(-2px)}
+  80%{transform:rotate(2deg) translateY(-4px)}
+}
+.art.anim-count{animation:countBounce 1.1s cubic-bezier(.3,1.2,.4,1) 2}
+@keyframes countBounce{
+  0%,100%{transform:translateY(0) scale(1)}
+  25%{transform:translateY(-16px) scale(1.12)}
+  45%{transform:translateY(0) scale(.96)}
+  65%{transform:translateY(-7px) scale(1.04)}
+  82%{transform:translateY(0) scale(.99)}
+}
+
+/* particles */
+.fx{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:5}
+.fx .fx-item{
+  position:absolute;
+  left:50%;top:52%;
+  font-style:normal;
+  font-size:24px;
+  opacity:0;
+  animation:fxUp .95s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes fxUp{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}
+}
+
+/* ── Word meta ──────────────────────────────────────── */
+.meta{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:6px 4px 10px;
+  text-align:center;
+  font-weight:700;
+  color:var(--ink-soft);
+}
+.meta .w{
+  font-family:'Baloo 2','Nunito',system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(26px,6vw,38px);
+  line-height:1.2;
+  color:var(--accent-ink);
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.meta .ipa{font-size:14px;letter-spacing:.4px}
+.meta .cn{
+  font-size:14px;
+  font-weight:900;
+  padding:4px 11px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+}
+
+/* ── Controls ───────────────────────────────────────── */
+.ctrls{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.btn{
+  font-family:inherit;
+  font-weight:900;
+  font-size:15px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:48px;
+  padding:0 18px;
+  border:1.5px solid var(--line);
+  border-radius:var(--r-ctl);
+  background:var(--surface);
+  color:var(--ink);
+  transition:transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-hover{transform:scale(.975)}
+.btn.primary{
+  background:var(--accent-ink);
+  border-color:var(--accent-ink);
+  color:#fff;
+  box-shadow:0 12px 24px -14px var(--accent-ink);
+}
+.btn.icon{padding:0 15px;font-size:19px}
+.btn.on{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+
+/* ── Coach mark ─────────────────────────────────────── */
+.coach{
+  position:absolute;
+  left:50%;bottom:-4px;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  background:var(--accent-ink);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:900;
+  white-space:nowrap;
+  box-shadow:0 14px 26px -14px rgba(0,0,0,.6);
+  animation:coachIn .5s .35s both;
+  z-index:6;
+}
+.coach .hand{display:inline-block;font-size:17px;animation:tap 1.1s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+@keyframes coachIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media (max-width:600px){
+  .card{padding-bottom:52px}
+  .coach{bottom:8px}
+}
+@media (max-width:420px){
+  .app{--r-card:22px}
+  .chip{font-size:13px;padding:8px 11px}
+  .meta .w{font-size:clamp(23px,6.6vw,30px)}
+  .art-sm{right:9%}
+  .art-sm-em{font-size:34px}
+  .reed{font-size:25px}
+  .sun{width:38px;height:38px;right:9%}
+}
+
+@media (prefers-reduced-motion: reduce){
+  view,text{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.06s !important}
+  .fx{display:none}
+}
