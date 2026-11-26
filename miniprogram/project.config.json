@@ -1,7 +1,12 @@
 {
   "description": "单词动画 小程序版",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "file",
+        "value": "词动英语：快乐学单词.png"
+      }
+    ],
     "include": []
   },
   "setting": {
