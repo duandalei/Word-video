@@ -1,5 +1,5 @@
 /* Word Video · Service Worker
-   目的：把整个站点（页面、字体、图标、163 个音频，共约 2.9MB）预缓存到本地，
+   目的：把整个站点（页面、字体、图标、191 个音频，共约 2.7MB）预缓存到本地，
    首次在线打开后即可离线使用，之后打开不再依赖 GitHub Pages 的网络速度。
 
    策略：
@@ -10,12 +10,14 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v5";
+const VERSION = "v6";
 const CACHE_NAME = "word-video-" + VERSION;
 
-// 11 个页面
+// 13 个页面
 const PAGES = [
   "index.html",
+  "will-family-day-out-1.html",
+  "will-family-day-out-2.html",
   "L1 Let’s go to the supermarket.html",
   "l10-my-best-friend.html",
   "l2-i-have-a-pet-cat.html",
@@ -42,7 +44,7 @@ const ICONS = [
   "icons/icon-maskable-512.png"
 ];
 
-// 163 个单词音频
+// 191 个单词音频
 const AUDIO = [
   "a-hen-house.mp3",
   "a-lotus-flower.mp3",
@@ -206,7 +208,35 @@ const AUDIO = [
   "world.mp3",
   "yarn.mp3",
   "young-and-thin.mp3",
-  "zoo.mp3"
+  "zoo.mp3",
+  "a-bag-of-chips.mp3",
+  "a-box-of-tissues.mp3",
+  "a-frisbee.mp3",
+  "a-picnic-mat.mp3",
+  "arrive-at.mp3",
+  "begin-to-fall.mp3",
+  "bike.mp3",
+  "bought.mp3",
+  "bread.mp3",
+  "bubble-maker.mp3",
+  "camera.mp3",
+  "cupcake.mp3",
+  "do-morning-exercise-first.mp3",
+  "excited.mp3",
+  "fresh.mp3",
+  "go-on-a-picnic.mp3",
+  "hat.mp3",
+  "inside.mp3",
+  "lollipop.mp3",
+  "near.mp3",
+  "pack-the-basket.mp3",
+  "snack.mp3",
+  "stop.mp3",
+  "straw-shelter.mp3",
+  "sunglasses.mp3",
+  "touch-her-knees.mp3",
+  "touch-his-head.mp3",
+  "wet.mp3"
 ].map(function (name) { return "audio/" + name; });
 
 const PRECACHE = ["./", "manifest.json", "sw-register.js"].concat(PAGES, FONTS, ICONS, AUDIO);

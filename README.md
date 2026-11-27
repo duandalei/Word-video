@@ -8,7 +8,7 @@
 
 每个单词都是一张互动卡片：点击词卡、点击画面，或按 ▶，页面会用浏览器英文语音朗读单词，同时播放与词义对应的动画。适合孩子、英语初学者或课堂演示使用。
 
-- 10 个主题故事，共 163 个单词
+- 12 个主题故事，共 193 个单词
 - 每个词都有动画、IPA 音标和中文释义
 - 支持全部连读、键盘切换
 - 适配手机和桌面，支持深色模式与减少动态效果
@@ -18,6 +18,8 @@
 
 | 故事 | 中文 | 单词数 | 在线打开 |
 | --- | --- | ---: | --- |
+| The Will Family's day out 1 | 威尔一家的出游（上） | 14 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-1.html) |
+| The Will Family's day out 2 | 威尔一家的出游（下） | 16 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-2.html) |
 | L10 My best friend | 我的小狗朋友 | 12 | [打开](https://duandalei.github.io/Word-video/l10-my-best-friend.html) |
 | L9 You make me smile | 你让我微笑 | 22 | [打开](https://duandalei.github.io/Word-video/l9-you-make-me-smile.html) |
 | L8 I'm a little farmer | 小农夫的一天 | 22 | [打开](https://duandalei.github.io/Word-video/l8-im-a-little-farmer.html) |
@@ -48,8 +50,10 @@
 ├── sw.js                 # Service Worker：全站离线缓存
 ├── sw-register.js        # 注册 Service Worker
 ├── icons/                # PWA 图标（192 / 512 / maskable / apple-touch）
-├── audio/                # 163 个单词的 mp3 朗读音频
+├── audio/                # 191 个 mp3 朗读音频（覆盖 193 个单词）
 ├── fonts/                # 本地字体 Baloo 2 与 Nunito（woff2）
+├── will-family-day-out-1.html    # The Will Family's day out 1
+├── will-family-day-out-2.html    # The Will Family's day out 2
 ├── l9-you-make-me-smile.html     # L9 You make me smile
 ├── l10-my-best-friend.html       # L10 My best friend
 ├── l7-five-little-ducks.html     # L7 Five little ducks
@@ -97,7 +101,7 @@ python -m http.server 8000
 3. **字体本地托管**
    Baloo 2 与 Nunito 托管在 `fonts/`，不依赖 Google Fonts（国内经常连不上）；加载失败时回退到系统字体（`system-ui` / `PingFang SC` / `Microsoft YaHei`）。
 4. **Service Worker 离线缓存**
-   `sw.js` 首次访问时预缓存全部页面、字体、图标和 163 个音频（约 2.9MB），之后页面用 stale-while-revalidate、静态资源用 cache-first，断网也能打开。
+   `sw.js` 首次访问时预缓存全部页面、字体、图标和 191 个音频（约 2.7MB），之后页面用 stale-while-revalidate、静态资源用 cache-first，断网也能打开。
    发布新内容后，把新增文件加进 `sw.js` 的预缓存列表，并把 `VERSION` 加 1；旧缓存会在新版本激活时自动删除。
    `file://` 下 Service Worker 不生效，测试离线请用本地服务器（见上一节）。
 
