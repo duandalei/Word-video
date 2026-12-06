@@ -1,5 +1,5 @@
 /* Word Video · Service Worker
-   目的：把整个站点（页面、字体、图标、191 个音频，共约 2.7MB）预缓存到本地，
+   目的：把整个站点（页面、字体、图标、218 个音频，共约 3.0MB）预缓存到本地，
    首次在线打开后即可离线使用，之后打开不再依赖 GitHub Pages 的网络速度。
 
    策略：
@@ -10,14 +10,16 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE_NAME = "word-video-" + VERSION;
 
-// 13 个页面
+// 15 个页面
 const PAGES = [
   "index.html",
   "will-family-day-out-1.html",
   "will-family-day-out-2.html",
+  "will-family-day-out-3.html",
+  "will-family-day-out-4.html",
   "L1 Let’s go to the supermarket.html",
   "l10-my-best-friend.html",
   "l2-i-have-a-pet-cat.html",
@@ -44,7 +46,7 @@ const ICONS = [
   "icons/icon-maskable-512.png"
 ];
 
-// 191 个单词音频
+// 218 个单词音频
 const AUDIO = [
   "a-hen-house.mp3",
   "a-lotus-flower.mp3",
@@ -236,7 +238,34 @@ const AUDIO = [
   "sunglasses.mp3",
   "touch-her-knees.mp3",
   "touch-his-head.mp3",
-  "wet.mp3"
+  "wet.mp3",
+  "a-straw-shelter.mp3",
+  "arrive-at-the-farm.mp3",
+  "arrive.mp3",
+  "begin.mp3",
+  "cry.mp3",
+  "flesh.mp3",
+  "fly.mp3",
+  "is.mp3",
+  "say.mp3",
+  "sing.mp3",
+  "wave.mp3",
+  "a-small-boat.mp3",
+  "ask.mp3",
+  "by-the-basket.mp3",
+  "feel-worried.mp3",
+  "feel.mp3",
+  "get-into.mp3",
+  "get.mp3",
+  "look-around.mp3",
+  "look-for.mp3",
+  "look.mp3",
+  "near-the-shelter.mp3",
+  "point-to-the-stream.mp3",
+  "point.mp3",
+  "row-down-the-stream.mp3",
+  "row-the-boat.mp3",
+  "see.mp3"
 ].map(function (name) { return "audio/" + name; });
 
 const PRECACHE = ["./", "manifest.json", "sw-register.js"].concat(PAGES, FONTS, ICONS, AUDIO);
