@@ -1,5 +1,5 @@
 /* Word Video · Service Worker
-   目的：把整个站点（页面、字体、图标、218 个音频，共约 3.0MB）预缓存到本地，
+   目的：把整个站点（页面、字体、图标、243 个音频，共约 3.9MB）预缓存到本地，
    首次在线打开后即可离线使用，之后打开不再依赖 GitHub Pages 的网络速度。
 
    策略：
@@ -10,7 +10,7 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE_NAME = "word-video-" + VERSION;
 
 // 17 个页面
@@ -48,7 +48,7 @@ const ICONS = [
   "icons/icon-maskable-512.png"
 ];
 
-// 218 个单词音频
+// 243 个单词音频
 const AUDIO = [
   "a-hen-house.mp3",
   "a-lotus-flower.mp3",
@@ -267,7 +267,32 @@ const AUDIO = [
   "point.mp3",
   "row-down-the-stream.mp3",
   "row-the-boat.mp3",
-  "see.mp3"
+  "see.mp3",
+  "a-big-hug.mp3",
+  "a-candy.mp3",
+  "a-marble.mp3",
+  "a-red-block.mp3",
+  "a-shell.mp3",
+  "a-sticker.mp3",
+  "an-eraser.mp3",
+  "both-hands.mp3",
+  "check.mp3",
+  "chocolate.mp3",
+  "finally.mp3",
+  "find.mp3",
+  "give.mp3",
+  "gone.mp3",
+  "help.mp3",
+  "hide-the-block.mp3",
+  "hold-out.mp3",
+  "left-hand.mp3",
+  "right-hand.mp3",
+  "safe.mp3",
+  "sit.mp3",
+  "sniffing.mp3",
+  "the-melon-patch.mp3",
+  "try-again.mp3",
+  "wag.mp3"
 ].map(function (name) { return "audio/" + name; });
 
 const PRECACHE = ["./", "manifest.json", "sw-register.js"].concat(PAGES, FONTS, ICONS, AUDIO);
