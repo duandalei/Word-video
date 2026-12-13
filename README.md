@@ -8,7 +8,7 @@
 
 每个单词都是一张互动卡片：点击词卡、点击画面，或按 ▶，页面会用浏览器英文语音朗读单词，同时播放与词义对应的动画。适合孩子、英语初学者或课堂演示使用。
 
-- 14 个主题故事，共 224 个单词
+- 16 个主题故事，共 249 个单词
 - 每个词都有动画、IPA 音标和中文释义
 - 支持全部连读、键盘切换
 - 适配手机和桌面，支持深色模式与减少动态效果
@@ -22,6 +22,7 @@
 | The Will Family's day out 2 | 威尔一家的出游（下） | 16 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-2.html) |
 | The Will Family's day out 3 | 威尔一家的出游 3 | 14 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-3.html) |
 | The Will Family's day out 4 | 威尔一家的出游 4 | 17 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-4.html) |
+| The Will Family's day out 5 | 威尔一家的出游 5 | 10 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-5.html) |
 | L10 My best friend | 我的小狗朋友 | 12 | [打开](https://duandalei.github.io/Word-video/l10-my-best-friend.html) |
 | L9 You make me smile | 你让我微笑 | 22 | [打开](https://duandalei.github.io/Word-video/l9-you-make-me-smile.html) |
 | L8 I'm a little farmer | 小农夫的一天 | 22 | [打开](https://duandalei.github.io/Word-video/l8-im-a-little-farmer.html) |
@@ -32,6 +33,7 @@
 | L2 I have a pet cat | 小猫的一天 | 13 | [打开](https://duandalei.github.io/Word-video/l2-i-have-a-pet-cat.html) |
 | L1 Let’s go to the supermarket | 从种子到大树 | 13 | [打开](https://duandalei.github.io/Word-video/L1%20Let%E2%80%99s%20go%20to%20the%20supermarket.html) |
 | A Day at the Zoo | 动物园的一天 | 11 | [打开](https://duandalei.github.io/Word-video/zoo.html) |
+| G1 Take a guess | 猜一猜 | 15 | [打开](https://duandalei.github.io/Word-video/g1-take-a-guess.html) |
 
 ## 怎么用
 
@@ -58,6 +60,8 @@
 ├── will-family-day-out-2.html    # The Will Family's day out 2
 ├── will-family-day-out-3.html    # The Will Family's day out 3
 ├── will-family-day-out-4.html    # The Will Family's day out 4
+├── will-family-day-out-5.html    # The Will Family's day out 5
+├── g1-take-a-guess.html          # G1 Take a guess
 ├── l9-you-make-me-smile.html     # L9 You make me smile
 ├── l10-my-best-friend.html       # L10 My best friend
 ├── l7-five-little-ducks.html     # L7 Five little ducks

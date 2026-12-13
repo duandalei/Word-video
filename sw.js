@@ -10,16 +10,18 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v7";
+const VERSION = "v8";
 const CACHE_NAME = "word-video-" + VERSION;
 
-// 15 个页面
+// 17 个页面
 const PAGES = [
   "index.html",
   "will-family-day-out-1.html",
   "will-family-day-out-2.html",
   "will-family-day-out-3.html",
   "will-family-day-out-4.html",
+  "will-family-day-out-5.html",
+  "g1-take-a-guess.html",
   "L1 Let’s go to the supermarket.html",
   "l10-my-best-friend.html",
   "l2-i-have-a-pet-cat.html",
