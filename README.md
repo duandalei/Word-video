@@ -23,6 +23,7 @@
 | The Will Family's day out 3 | 威尔一家的出游 3 | 14 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-3.html) |
 | The Will Family's day out 4 | 威尔一家的出游 4 | 17 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-4.html) |
 | The Will Family's day out 5 | 威尔一家的出游 5 | 10 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-5.html) |
+| G1 Take a guess | 猜一猜 | 15 | [打开](https://duandalei.github.io/Word-video/g1-take-a-guess.html) |
 | L10 My best friend | 我的小狗朋友 | 12 | [打开](https://duandalei.github.io/Word-video/l10-my-best-friend.html) |
 | L9 You make me smile | 你让我微笑 | 22 | [打开](https://duandalei.github.io/Word-video/l9-you-make-me-smile.html) |
 | L8 I'm a little farmer | 小农夫的一天 | 22 | [打开](https://duandalei.github.io/Word-video/l8-im-a-little-farmer.html) |
@@ -33,7 +34,6 @@
 | L2 I have a pet cat | 小猫的一天 | 13 | [打开](https://duandalei.github.io/Word-video/l2-i-have-a-pet-cat.html) |
 | L1 Let’s go to the supermarket | 从种子到大树 | 13 | [打开](https://duandalei.github.io/Word-video/L1%20Let%E2%80%99s%20go%20to%20the%20supermarket.html) |
 | A Day at the Zoo | 动物园的一天 | 11 | [打开](https://duandalei.github.io/Word-video/zoo.html) |
-| G1 Take a guess | 猜一猜 | 15 | [打开](https://duandalei.github.io/Word-video/g1-take-a-guess.html) |
 
 ## 怎么用
 
