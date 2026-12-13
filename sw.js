@@ -10,7 +10,7 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v9";
+const VERSION = "v10";
 const CACHE_NAME = "word-video-" + VERSION;
 
 // 17 个页面
