@@ -1,5 +1,5 @@
 /* Word Video · Service Worker
-   目的：把整个站点（页面、字体、图标、243 个音频，共约 3.9MB）预缓存到本地，
+   目的：把整个站点（页面、字体、图标、253 个音频，共约 4.0MB）预缓存到本地，
    首次在线打开后即可离线使用，之后打开不再依赖 GitHub Pages 的网络速度。
 
    策略：
@@ -10,10 +10,10 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v10";
+const VERSION = "v11";
 const CACHE_NAME = "word-video-" + VERSION;
 
-// 17 个页面
+// 18 个页面
 const PAGES = [
   "index.html",
   "will-family-day-out-1.html",
@@ -22,6 +22,7 @@ const PAGES = [
   "will-family-day-out-4.html",
   "will-family-day-out-5.html",
   "g1-take-a-guess.html",
+  "g2-magic-wand.html",
   "L1 Let’s go to the supermarket.html",
   "l10-my-best-friend.html",
   "l2-i-have-a-pet-cat.html",
@@ -48,7 +49,7 @@ const ICONS = [
   "icons/icon-maskable-512.png"
 ];
 
-// 243 个单词音频
+// 253 个单词音频
 const AUDIO = [
   "a-hen-house.mp3",
   "a-lotus-flower.mp3",
@@ -292,7 +293,17 @@ const AUDIO = [
   "sniffing.mp3",
   "the-melon-patch.mp3",
   "try-again.mp3",
-  "wag.mp3"
+  "wag.mp3",
+  "brush.mp3",
+  "fork.mp3",
+  "hammer.mp3",
+  "hook.mp3",
+  "poke.mp3",
+  "tap.mp3",
+  "toothbrush.mp3",
+  "turn-into.mp3",
+  "wand.mp3",
+  "zap.mp3"
 ].map(function (name) { return "audio/" + name; });
 
 const PRECACHE = ["./", "manifest.json", "sw-register.js"].concat(PAGES, FONTS, ICONS, AUDIO);
