@@ -1,0 +1,106 @@
+/* one motion per stop: a bounce, a sway, a float, a spin, a camera
+   flash, a ride, a spread, a shine, a pop, a nod, a fall, an
+   arrival, a peek, a pack, a poke and a brush */
+.art.anim-bounce{animation:artBounce 1.3s cubic-bezier(.3,1.4,.4,1) 2}
+@keyframes artBounce{
+  0%,100%{transform:translateY(0) scale(1)}
+  30%{transform:translateY(-16px) scale(1.04)}
+  55%{transform:translateY(0) scale(.98)}
+  75%{transform:translateY(-6px) scale(1.01)}
+}
+.art.anim-sway{animation:artSway 1.6s ease-in-out 2;transform-origin:50% 85%}
+@keyframes artSway{
+  0%,100%{transform:rotate(-7deg)}
+  50%{transform:rotate(7deg)}
+}
+.art.anim-float{animation:artFloat 2.1s ease-in-out 2}
+@keyframes artFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-14px) rotate(3deg)}
+}
+.art.anim-spin{animation:artSpin 1.5s cubic-bezier(.3,1.1,.4,1) 2}
+@keyframes artSpin{
+  0%{transform:rotate(0)}
+  65%{transform:rotate(360deg)}
+  100%{transform:rotate(360deg)}
+}
+.art.anim-photo{animation:artPhoto 1.15s ease-in-out 2}
+@keyframes artPhoto{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  14%{transform:scale(.94)}
+  30%{transform:scale(1.13);filter:brightness(1.35)}
+  46%{transform:scale(1);filter:brightness(1.05)}
+  72%{transform:scale(1.03)}
+}
+.art.anim-ride{animation:artRide 1.5s ease-in-out 2}
+@keyframes artRide{
+  0%,100%{transform:translateX(0) rotate(0)}
+  25%{transform:translateX(-7px) rotate(-3deg)}
+  50%{transform:translateX(7px) rotate(3deg)}
+  75%{transform:translateX(-3px) rotate(-1deg)}
+}
+.art.anim-spread{animation:artSpread 1.3s cubic-bezier(.3,1.2,.4,1) 2}
+@keyframes artSpread{
+  0%{transform:scaleX(.55) rotate(-4deg)}
+  60%{transform:scaleX(1.06) rotate(2deg)}
+  100%{transform:scaleX(1) rotate(0)}
+}
+.art.anim-shine{animation:artShine 1.3s ease-in-out 2}
+@keyframes artShine{
+  0%,100%{filter:brightness(1)}
+  40%{filter:brightness(1.4) drop-shadow(0 0 12px rgba(255,255,255,.8))}
+}
+.art.anim-pop{animation:artPop 1.35s cubic-bezier(.3,1.4,.4,1) 2}
+@keyframes artPop{
+  0%{transform:translateY(24px) scale(.4);opacity:0}
+  45%{transform:translateY(-10px) scale(1.12);opacity:1}
+  70%{transform:translateY(0) scale(.98)}
+  100%{transform:none;opacity:1}
+}
+.art.anim-nod{animation:artNod 1.2s ease-in-out 2}
+@keyframes artNod{
+  0%,100%{transform:translateY(0) rotate(0)}
+  25%{transform:translateY(8px) rotate(2deg)}
+  50%{transform:translateY(-3px) rotate(-1deg)}
+  75%{transform:translateY(5px) rotate(1deg)}
+}
+.art.anim-fall{animation:artFall 1.7s ease-in-out 2}
+@keyframes artFall{
+  0%{transform:translateY(-18px) rotate(-8deg);opacity:.3}
+  55%{transform:translateY(12px) rotate(6deg);opacity:1}
+  80%{transform:translateY(2px) rotate(-2deg)}
+  100%{transform:translateY(0) rotate(0);opacity:1}
+}
+.art.anim-arrive{animation:artArrive 1.5s cubic-bezier(.25,1.1,.4,1) 2}
+@keyframes artArrive{
+  0%{transform:translateX(-44px) rotate(-8deg);opacity:.2}
+  60%{transform:translateX(6px) rotate(3deg);opacity:1}
+  100%{transform:none;opacity:1}
+}
+.art.anim-peek{animation:artPeek 1.6s ease-in-out 2}
+@keyframes artPeek{
+  0%,100%{transform:translateY(0)}
+  35%{transform:translateY(-16px)}
+  55%{transform:translateY(-10px)}
+}
+.art.anim-pack{animation:artPack 1.5s ease-in-out 2}
+@keyframes artPack{
+  0%,100%{transform:scale(1) rotate(0)}
+  30%{transform:scale(.86) rotate(-6deg)}
+  62%{transform:scale(1.1) rotate(4deg)}
+  82%{transform:scale(.97) rotate(0)}
+}
+.art.anim-poke{animation:artPoke 1.1s cubic-bezier(.3,1.3,.4,1) 2}
+@keyframes artPoke{
+  0%,100%{transform:translateX(0) rotate(0)}
+  30%{transform:translateX(18px) rotate(8deg) scale(1.04)}
+  55%{transform:translateX(-4px) rotate(-2deg)}
+  75%{transform:translateX(10px) rotate(5deg)}
+}
+.art.anim-brush{animation:artBrush 1.1s ease-in-out 2}
+@keyframes artBrush{
+  0%,100%{transform:translateX(0) rotate(-4deg)}
+  25%{transform:translateX(-12px) rotate(-14deg)}
+  50%{transform:translateX(12px) rotate(10deg)}
+  75%{transform:translateX(-8px) rotate(-10deg)}
+}

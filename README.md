@@ -6,9 +6,9 @@
 
 ## 这是什么
 
-每个单词都是一张互动卡片：点击词卡、点击画面，或按 ▶，页面会用浏览器英文语音朗读单词，同时播放与词义对应的动画。适合孩子、英语初学者或课堂演示使用。
+点图片或英文听美式发音，配合动画、音标和中文理解词义。首页可按主题筛选，也可继续上次学习。
 
-- 19 个主题故事，共 285 个单词
+- 19 个主题故事，共 285 个词条（含短语和跨课重复词）
 - 每个词都有动画、IPA 音标和中文释义
 - 支持全部连读、键盘切换
 - 适配手机和桌面，支持深色模式与减少动态效果
@@ -18,8 +18,8 @@
 
 | 故事 | 中文 | 单词数 | 在线打开 |
 | --- | --- | ---: | --- |
-| The Will Family's day out 1 | 威尔一家的出游（上） | 14 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-1.html) |
-| The Will Family's day out 2 | 威尔一家的出游（下） | 16 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-2.html) |
+| The Will Family's day out 1 | 威尔一家的出游 1 | 14 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-1.html) |
+| The Will Family's day out 2 | 威尔一家的出游 2 | 16 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-2.html) |
 | The Will Family's day out 3 | 威尔一家的出游 3 | 14 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-3.html) |
 | The Will Family's day out 4 | 威尔一家的出游 4 | 17 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-4.html) |
 | The Will Family's day out 5 | 威尔一家的出游 5 | 10 | [打开](https://duandalei.github.io/Word-video/will-family-day-out-5.html) |
@@ -40,93 +40,61 @@
 
 ## 怎么用
 
-1. 打开 [在线首页](https://duandalei.github.io/Word-video/) 或本地 `index.html`。
-2. 从“故事书架”选择一个故事。
-3. 点击任意词卡切换单词，点击画面或 ▶ 听发音。
-4. 使用 `←` / `→` 切换单词，空格键重新朗读。
-5. 需要连续听时打开“🔁 全部连读”。
-
-朗读使用预先生成的 mp3 音频（`audio/` 目录），不依赖浏览器的语音合成能力，微信、百度等内置浏览器也能正常播放。
-
-## 项目结构
-
-```text
-.
-├── index.html            # 故事书架首页
-├── manifest.json         # PWA 应用清单（名称、图标、独立窗口）
-├── sw.js                 # Service Worker：全站离线缓存
-├── sw-register.js        # 注册 Service Worker
-├── icons/                # PWA 图标（192 / 512 / maskable / apple-touch）
-├── audio/                # 278 个 mp3 朗读音频（覆盖 285 个单词）
-├── fonts/                # 本地字体 Baloo 2 与 Nunito（woff2）
-├── will-family-day-out-1.html    # The Will Family's day out 1
-├── will-family-day-out-2.html    # The Will Family's day out 2
-├── will-family-day-out-3.html    # The Will Family's day out 3
-├── will-family-day-out-4.html    # The Will Family's day out 4
-├── will-family-day-out-5.html    # The Will Family's day out 5
-├── g1-take-a-guess.html          # G1 Take a guess
-├── g2-magic-wand.html            # G2 Magic wand
-├── g3-tickle-monster.html             # G3 Tickle monster
-├── g4-peek-a-boo.html             # G4 Peek-a-boo
-├── l9-you-make-me-smile.html     # L9 You make me smile
-├── l10-my-best-friend.html       # L10 My best friend
-├── l7-five-little-ducks.html     # L7 Five little ducks
-├── l8-im-a-little-farmer.html    # L8 I'm a little farmer
-├── l6-row-your-boat.html         # L6 Row your boat
-├── l3-rain-rain-go-away.html     # L3 rain rain go away
-├── l5-go-away-mosquito.html      # L5 Go away mosquito
-├── l2-i-have-a-pet-cat.html      # L2 I have a pet cat
-├── L1 Let’s go to the supermarket.html  # L1 Let’s go to the supermarket
-├── zoo.html              # A Day at the Zoo
-├── CLAUDE.md             # 项目协作说明
-└── .gitignore
-```
-
-每个动画页面都是独立的单文件页面，包含自己的样式、单词数据和朗读逻辑。
+1. 打开书架，首次可直接从动物园开始，也可以选择故事。点图片、英文、音标或中文均可重读。
+2. 左右箭头换词，点击「听发音」可播放，播放中点击「停止」会停止声音和连读。选「全部连读」从第一词读到末尾，每词之间留出跟读时间。
+3. 键盘左右键切换，页面空白处按空格重读，Esc 停止。聚焦按钮后，空格或回车执行按钮操作。
+4. 仅在播放结束后计为已听。学习位置、已听记录保存在本机浏览器 localStorage，分类保存在 sessionStorage。不会上传，不同浏览器之间不互通。清除站点数据会移除记录和缓存。
+5. 支持 Service Worker 的浏览器在首次安装完成后显示「离线下载」。可在 Wi-Fi 下选择下载全站，保持页面打开直至显示保存完成。未下载时，已缓存的页面与音频仍可离线用。浏览器可能回收缓存，出门前可点下载重新检查。
 
 ## 本地预览
 
-直接双击 `index.html` 即可。也可以在当前目录启动一个本地服务器：
+在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 <http://127.0.0.1:8000/>。直接打开 index.html 时使用原生媒体播放，没有 Service Worker，文件访问和存储行为取决于设备。手机测试使用 HTTPS 站点。
 
-```bash
-python -m http.server 8000
+## 结构与发布
+
+原生 HTML、CSS 和 JavaScript，无构建步骤、后端、外部接口、前端密钥或生产 npm 依赖。GitHub Pages 项目子目录和原课程链接保持不变。
+
+| 文件 | 职责 |
+| --- | --- |
+| index.html、shelf.js | 书架、筛选、学习进度、离线下载入口 |
+| 19 个课程 HTML | 本课 LESSONS、专属动画及 L5 人体部位 SVG |
+| lesson.js、app.css、motions.css | 共用词卡、控制、布局、主题和跨课动画 |
+| pictures.js、voyage.svg | 本地矢量插画。未绘制的词条使用课程自带图符 |
+| audio.js、audio/ | 共用播放器与 278 个 MP3，合计 3,175,056 字节 |
+| manifest.json、icons/、sw-register.js、sw.js、offline-list.js | 桌面入口、缓存与可选整站下载 |
+
+保留原有 Pages 发布方式。发布前先更新版本，验证完毕后再合并到 main。站点首次访问仍须能连通源站，站内缓存不能修复 DNS、线路或源站访问故障。
+
+- 新课复用现有 HTML 骨架，更新书架、课程计数、README、manifest 描述和测试预期。录音路径由英文小写化后将非字母数字序列换成短横线得到。运行 `node tests/check.cjs --write` 更新离线清单。
+- 任意页面、脚本、样式或清单变化都要递增 sw.js 的 CACHE 版本。替换同路径录音还要递增 MEDIA。新版本安装后关闭旧页面再打开，重新检查离线包。旧版整站缓存中的 MP3 会尝试迁移。若中途失败请联网重试。
+- 保持相对路径、同源资源和本地字体。应用启动缓存基础文件，课程与录音按需缓存。整站下载同时最多处理 3 个文件。
+
+## 音频选择
+
+| 方案 | 音色和稳定性 | 成本与访问 |
+| --- | --- | --- |
+| 现有美式 Jenny MP3 | 据原项目文档，预生成、同词同文件，可缓存 | 沿用静态托管，无额外接口或按次费用 |
+| 浏览器系统语音 | 随系统、语言包和内置浏览器变化 | 无自建语音服务，离线能力因设备而异 |
+| 在线 TTS | 可选音色，依赖接口和鉴权 | 需另行评估服务、费用、隐私与国内线路 |
+
+保留第一种。未增加英式录音或切换开关。Web Audio 在点击时立即尝试恢复，预热当前词，播放时预取下一词，省流量或 2G 时跳过预取。最多保留六份解码数据。根据各录音波形跳过最多 120 ms 的前导静音，在检测到低幅信号前保留 70 ms，峰值增益最多 1.4 倍。静音键、输出设备和媒体权限仍可能影响播放。
+
+不支持 Web Audio 或直接打开本地文件时复用一个原生 Audio 元素。原项目记录过 iOS 原生播放器启动慢的问题，因此仅用于兼容。Web Audio 请求失败时会在适用情况下重试一次，404 提示手动重试。隐藏页面、离开、切换和停止都会撤销旧播放任务。
+
+## 验证
+
+```sh
+node tests/check.cjs
+node tests/browser.cjs chromium
+node tests/browser.cjs webkit
+node tests/network.cjs
 ```
 
-然后打开 <http://localhost:8000>。
+第一项只需 Node。浏览器测试使用可由 Node 加载的 Playwright、本机 Chrome 及相应版本的 Playwright WebKit。测试自行在 127.0.0.1 启动临时子目录站点，无需修改生产依赖。浏览器测试检查页面异常、进度、连读、下载、离线点读、录音解码（引擎支持时）和多尺寸布局。网络测试主动注入失败，预期会看到失败请求。
 
-## 技术说明
+### 发布前真机验收
 
-- 原生 HTML、CSS、JavaScript，无框架、无构建步骤
-- 每个单词的英文朗读是预生成的 mp3（微软 Jenny 语音），预解码后用 Web Audio 播放，不依赖浏览器的语音合成。Web Audio 遵循系统静音键：手机拨到静音档时不会发声
-- GitHub Pages 托管在线版本
-- 所有动画页面都包含 `<meta name="viewport" content="width=device-width, initial-scale=1">`。缺少这行时，手机浏览器会按约 980px 的桌面宽度渲染再整体缩小，页面看起来像横屏且字很小；电脑端不受影响
-- 通过 `.gitignore` 排除本地截图、临时测试页和本地 Claude 设置
-
-## 网络优化约定
-
-国内访问 GitHub Pages 较慢，以下设计是为了减少等待，**修改时请保留**：
-
-1. **音频预取解码成 AudioBuffer，用 Web Audio 播放**
-   页面打开后用 `fetch` 取回本课全部 mp3，用 `decodeAudioData` 解码成 `AudioBuffer`；点击时新建 `AudioBufferSourceNode` 并 `start()`。
-   不要改回 `HTMLAudioElement`：iOS 上实测 `play()` 会同步阻塞主线程约 700ms（即使音频已经预取完），每次点词都会明显卡顿。也不要改回 `preload = "auto"`：iOS Safari 会忽略媒体元素的 preload（低电量模式尤甚）。
-2. **切换单词后同步朗读，不加延时**
-   切换后直接调用 `readWord()`，声音在点击手势内开始，iOS 播放更稳，用户点完即响。
-   不要加 `setTimeout`：之前有 380ms 的延时，切换会明显变慢。
-3. **字体本地托管**
-   Baloo 2 与 Nunito 托管在 `fonts/`，不依赖 Google Fonts（国内经常连不上）；加载失败时回退到系统字体（`system-ui` / `PingFang SC` / `Microsoft YaHei`）。
-4. **Service Worker 离线缓存**
-   `sw.js` 首次访问时预缓存全部页面、字体、图标和 278 个音频，之后页面用 stale-while-revalidate、静态资源用 cache-first，断网也能打开。
-   发布新内容后，把新增文件加进 `sw.js` 的预缓存列表，并把 `VERSION` 加 1；旧缓存会在新版本激活时自动删除。
-   `file://` 下 Service Worker 不生效，测试离线请用本地服务器（见上一节）。
-
-新增课程页面时，复制现有页面的 speech 代码段和字体声明，不要重写。
-
-## 发布
-
-推送到 `main` 分支后，GitHub Pages 会自动重新发布，通常需要等待 30–60 秒：
-
-```bash
-git add .
-git commit -m "更新说明"
-git push
-```
+- 在大陆移动网络和 Wi-Fi 上分别用 iPhone Safari、Android Chrome、微信打开首次访问链接，记录首屏可点时间、首次出声耗时及失败请求。检查刘海、底部手势区、横竖屏和系统字体放大。
+- 测试静音开关、蓝牙、来电中断、锁屏、返回、微信再次打开链接。快速连续换词，确认没有旧词迟到、重叠或后台连读。
+- 听辨轻辅音、短词和长短语，复核音标与音量。浏览器解码与波形检查不能代替逐词听审。
+- 下载完成后开飞行模式，重新启动桌面入口，抽查未访问的课及其录音。模拟存储不足和清理缓存后重新联网。

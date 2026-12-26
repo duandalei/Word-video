@@ -2,783 +2,128 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Word Video · 单词动画</title>
-<meta name="description" content="14 个互动英语单词动画故事，共 224 个单词，带发音、音标和中文释义。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚣%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#F4F6EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101713" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>故事书架 · Word Video</title>
+<meta name="theme-color" content="#f5f8ff">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<style>
-/* 本地字体：不再依赖 Google Fonts（国内经常连不上） */
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/baloo2-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/baloo2-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* ── Design plan ────────────────────────────────────────────────
-   Subject: a shelf of eight animated picture-book lessons. The
-            landing page's job is to let a learner pick a story and
-            start, so the covers carry the titles, the word counts
-            and a one-line scene hint.
-   Visual : a small word river runs through the hero — boat, banks,
-            floating vocabulary — while the collection below sits
-            as a set of cloth-bound books, not a grid of app cards.
-   Color  : oat-mint paper, forest ink, and a muted wooden shelf
-            under seven distinct cover colours. Sun yellow is the
-            single warm accent.
-   Type   : Baloo 2 for display and book titles; Nunito for body
-            and labels. Chinese falls back to PingFang / YaHei.
-   Layout : left-aligned hero with a river scene on the right, then
-            a shelf section with 4 / 3 / 2 cover columns.
-   ─────────────────────────────────────────────────────────────── */
-:root{
-  --paper:#F4F6EC;
-  --paper-2:#EAF0DF;
-  --ink:#1F3027;
-  --muted:#6D7D70;
-  --line:#D8E0CE;
-  --card:#FFFEF8;
-  --sun:#F1C24E;
-  --coral:#D85B42;
-  --wood:#C9AD83;
-  --tag-bg:#FFFCF3;
-  --tag-ink:#345244;
-  --scene-sky:#F8E6C1;
-  --scene-hill:#A7CE97;
-  --scene-hill-2:#78B18C;
-  --scene-water:#92CFBE;
-  --scene-water-2:#5DB09E;
-  --shadow:0 34px 70px -46px rgba(33,63,44,.55);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --paper:#101713;
-    --paper-2:#17231B;
-    --ink:#EFF5E9;
-    --muted:#A2B3A5;
-    --line:#2B3A30;
-    --card:#18241D;
-    --sun:#E5B945;
-    --coral:#E4775E;
-    --wood:#5A4630;
-    --tag-bg:#18261E;
-    --tag-ink:#D9E7DA;
-    --scene-sky:#172B29;
-    --scene-hill:#294B3B;
-    --scene-hill-2:#1E3B30;
-    --scene-water:#1A4B47;
-    --scene-water-2:#103A37;
-    --shadow:0 34px 70px -38px rgba(0,0,0,.85);
-    color-scheme: dark;
-  }
-}
-
-html{scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100%;
-  font-family:'Nunito',system-ui,-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
-  font-size:16px;
-  color:var(--ink);
-  background:
-    radial-gradient(920px 540px at 88% -8%, rgba(241,194,78,.18), transparent 68%),
-    radial-gradient(760px 520px at -6% 34%, rgba(120,177,140,.14), transparent 72%),
-    var(--paper);
-  -webkit-tap-highlight-color:transparent;
-}
-a{color:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
-
-.page{
-  width:min(1120px,100%);
-  margin:0 auto;
-  padding:24px clamp(16px,3.5vw,36px) 42px;
-}
-
-/* ── Top bar ────────────────────────────────────────── */
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  padding:4px 0 18px;
-}
-.brand{
-  display:inline-flex;
-  align-items:center;
-  gap:11px;
-  text-decoration:none;
-  line-height:1;
-}
-.brand-mark{
-  display:grid;
-  place-items:center;
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  background:var(--ink);
-  color:var(--paper);
-  font-size:21px;
-  transform:rotate(-3deg);
-  box-shadow:0 8px 16px -12px rgba(31,48,39,.8);
-}
-.brand-name{
-  display:block;
-  font-family:'Baloo 2','Nunito',sans-serif;
-  font-weight:800;
-  font-size:19px;
-  letter-spacing:-.01em;
-}
-.brand-sub{
-  display:block;
-  margin-top:4px;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.08em;
-}
-/* ── Hero ───────────────────────────────────────────── */
-.hero{
-  display:grid;
-  grid-template-columns:minmax(0,1.02fr) minmax(320px,.98fr);
-  align-items:center;
-  gap:clamp(32px,5.5vw,72px);
-  padding:clamp(34px,5.5vw,74px) 0 clamp(46px,7vw,88px);
-}
-.hero h1{
-  margin:0;
-  max-width:11ch;
-  font-family:'Baloo 2','Nunito','PingFang SC','Microsoft YaHei',sans-serif;
-  font-size:clamp(46px,6.2vw,82px);
-  font-weight:800;
-  line-height:1.08;
-  letter-spacing:-.025em;
-  text-wrap:balance;
-}
-.highlight{
-  position:relative;
-  white-space:nowrap;
-  background-image:linear-gradient(transparent 64%, rgba(241,194,78,.55) 64%, rgba(241,194,78,.55) 92%, transparent 92%);
-  border-radius:3px;
-}
-.lede{
-  max-width:36ch;
-  margin:22px 0 0;
-  color:var(--muted);
-  font-size:clamp(15px,1.5vw,17px);
-  line-height:1.75;
-}
-.lede strong{color:var(--ink);font-weight:900}
-.hero-cta{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:48px;
-  margin-top:28px;
-  padding:0 22px;
-  border-radius:999px;
-  background:var(--ink);
-  color:var(--paper);
-  font-size:15px;
-  font-weight:900;
-  text-decoration:none;
-  box-shadow:0 14px 28px -18px rgba(31,48,39,.9);
-  transition:transform .16s ease, background .16s ease;
-}
-.hero-cta:hover{transform:translateY(-2px);background:var(--coral)}
-
-/* river scene */
-.scene{
-  position:relative;
-  height:clamp(300px,32vw,398px);
-  border:1px solid var(--line);
-  border-radius:36px;
-  overflow:hidden;
-  isolation:isolate;
-  background:
-    radial-gradient(circle at 76% 17%, rgba(255,255,255,.3), transparent 22%),
-    linear-gradient(var(--scene-sky) 0 58%, var(--scene-water) 58% 100%);
-  box-shadow:var(--shadow);
-}
-.scene::before{
-  content:"";
-  position:absolute;
-  left:-12%;right:-12%;bottom:36%;
-  height:28%;
-  background:
-    radial-gradient(48% 100% at 20% 100%, var(--scene-hill) 0 70%, transparent 71%),
-    radial-gradient(66% 120% at 82% 100%, var(--scene-hill-2) 0 70%, transparent 71%);
-  z-index:0;
-}
-.scene::after{
-  content:"";
-  position:absolute;
-  left:-10%;right:-10%;bottom:-2%;
-  height:44%;
-  background:
-    radial-gradient(62% 100% at 28% 100%, var(--scene-water-2) 0 70%, transparent 71%),
-    radial-gradient(56% 100% at 82% 100%, var(--scene-water-2) 0 70%, transparent 71%);
-  opacity:.55;
-  z-index:1;
-}
-.scene-sun{
-  position:absolute;
-  top:8%;right:11%;
-  width:clamp(52px,7vw,72px);
-  aspect-ratio:1;
-  border-radius:50%;
-  background:var(--sun);
-  box-shadow:0 0 0 14px rgba(241,194,78,.16), 0 14px 30px rgba(130,99,32,.16);
-  z-index:1;
-}
-.cloud{
-  position:absolute;
-  height:18px;
-  width:72px;
-  border-radius:999px;
-  background:rgba(255,255,255,.5);
-  z-index:1;
-}
-.cloud::before,.cloud::after{
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  background:inherit;
-}
-.cloud::before{width:28px;height:28px;left:11px;bottom:0}
-.cloud::after{width:20px;height:20px;right:13px;bottom:0}
-.cloud-a{top:20%;left:12%;transform:scale(.8)}
-.cloud-b{top:32%;right:26%;transform:scale(.55);opacity:.7}
-.scene-palm{
-  position:absolute;
-  left:-3%;
-  bottom:28%;
-  z-index:2;
-  font-size:clamp(68px,9vw,98px);
-  line-height:1;
-  transform:rotate(-4deg);
-  filter:drop-shadow(0 12px 14px rgba(33,63,44,.18));
-}
-.scene-croc{
-  position:absolute;
-  right:13%;
-  bottom:7%;
-  z-index:3;
-  font-size:clamp(28px,4vw,40px);
-  line-height:1;
-  transform:rotate(-5deg);
-  filter:drop-shadow(0 8px 10px rgba(20,57,55,.24));
-}
-.scene-boat{
-  position:absolute;
-  left:47%;
-  bottom:17%;
-  z-index:4;
-  font-size:clamp(68px,9vw,92px);
-  line-height:1;
-  transform-origin:50% 78%;
-  filter:drop-shadow(0 16px 16px rgba(20,57,55,.22));
-  animation:boatFloat 5s ease-in-out infinite;
-}
-@keyframes boatFloat{
-  0%,100%{transform:translate(-50%,2px) rotate(-2deg)}
-  50%{transform:translate(-50%,-8px) rotate(2deg)}
-}
-.word-tag{
-  position:absolute;
-  z-index:4;
-  padding:7px 12px;
-  border:1px solid color-mix(in srgb, var(--tag-ink) 18%, transparent);
-  border-radius:999px;
-  background:var(--tag-bg);
-  color:var(--tag-ink);
-  font-family:'Baloo 2','Nunito',sans-serif;
-  font-size:clamp(11px,1.15vw,14px);
-  font-weight:800;
-  line-height:1;
-  box-shadow:0 9px 20px -14px rgba(33,63,44,.55);
-  animation:tagBob 5.5s ease-in-out infinite;
-}
-.tag-gently{left:18%;top:16%;--rot:-4deg}
-.tag-stream{right:9%;top:43%;--rot:3deg;animation-delay:-1.4s}
-.tag-merrily{left:9%;bottom:30%;--rot:2deg;animation-delay:-2.7s}
-.tag-dream{right:18%;bottom:24%;--rot:-3deg;animation-delay:-4s}
-@keyframes tagBob{
-  0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
-  50%{transform:translateY(-7px) rotate(calc(var(--rot,0deg) + 1.5deg))}
-}
-
-/* ── Shelf ──────────────────────────────────────────── */
-.shelf-section{
-  padding:clamp(34px,5vw,58px) 0 14px;
-  border-top:1px solid var(--line);
-}
-.shelf-head{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:22px;
-  margin-bottom:24px;
-}
-.shelf-head h2{
-  margin:0;
-  font-family:'Baloo 2','Nunito','PingFang SC','Microsoft YaHei',sans-serif;
-  font-size:clamp(30px,3.5vw,44px);
-  line-height:1;
-  letter-spacing:-.015em;
-}
-.shelf-head p{
-  margin:0;
-  max-width:42ch;
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-  text-align:right;
-}
-.books{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:22px;
-}
-.book{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  min-height:296px;
-  padding:20px 18px 18px 28px;
-  border-radius:4px 14px 14px 4px;
-  color:var(--cover-ink);
-  text-decoration:none;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.16) 0 8px, rgba(255,255,255,.14) 8px 10px, transparent 10px),
-    linear-gradient(155deg, rgba(255,255,255,.14), transparent 44%),
-    var(--cover);
-  box-shadow:
-    -3px 0 0 var(--edge),
-    0 16px 30px -22px rgba(28,45,33,.7),
-    inset 0 0 0 1px rgba(255,255,255,.08);
-  transform-origin:18% 100%;
-  transition:transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease;
-  overflow:hidden;
-}
-.book::after{
-  content:"";
-  position:absolute;
-  left:20px;right:16px;bottom:0;
-  height:5px;
-  border-radius:5px 5px 0 0;
-  background:rgba(255,255,255,.16);
-}
-.book:hover{
-  transform:translateY(-7px) rotate(-.6deg);
-  box-shadow:
-    -3px 0 0 var(--edge),
-    0 26px 38px -24px rgba(28,45,33,.8),
-    inset 0 0 0 1px rgba(255,255,255,.1);
-}
-.book-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.book-emoji{
-  font-size:clamp(40px,4.6vw,56px);
-  line-height:1;
-  filter:drop-shadow(0 10px 12px rgba(0,0,0,.18));
-}
-.book-count{
-  flex:none;
-  padding:6px 9px;
-  border:1px solid rgba(255,255,255,.28);
-  border-radius:999px;
-  background:rgba(255,255,255,.1);
-  font-size:10.5px;
-  font-weight:900;
-  line-height:1;
-  letter-spacing:.02em;
-  white-space:nowrap;
-}
-.book-title{
-  display:block;
-  font-family:'Baloo 2','Nunito',sans-serif;
-  font-size:clamp(21px,2.15vw,27px);
-  font-weight:800;
-  line-height:1.02;
-  letter-spacing:-.015em;
-  text-wrap:balance;
-}
-.book-cn{
-  display:block;
-  margin-top:8px;
-  font-size:13px;
-  font-weight:900;
-  opacity:.82;
-}
-.book-desc{
-  display:block;
-  margin-top:7px;
-  font-size:12.5px;
-  line-height:1.5;
-  opacity:.8;
-}
-.book-open{
-  display:block;
-  margin-top:14px;
-  font-size:12px;
-  font-weight:900;
-  opacity:.72;
-}
-.book:hover .book-open{opacity:1}
-.book-info{position:relative;z-index:1}
-
-/* cover palettes */
-.cover-jungle{--cover:#1F6B5C;--edge:#144A3F;--cover-ink:#FFF8E8}
-.cover-pond{--cover:#2B7A78;--edge:#1B5654;--cover-ink:#F4FBFF}
-.cover-farm{--cover:#A85C2A;--edge:#743A15;--cover-ink:#FFF8E8}
-.cover-rain{--cover:#2E7FA8;--edge:#1B5675;--cover-ink:#F4FBFF}
-.cover-body{--cover:#697B3D;--edge:#465523;--cover-ink:#FCFAE9}
-.cover-kitty{--cover:#B94D6A;--edge:#87364C;--cover-ink:#FFF3F0}
-.cover-tree{--cover:#4F7C3A;--edge:#365827;--cover-ink:#FFF9E9}
-.cover-zoo{--cover:#B96F1D;--edge:#81490D;--cover-ink:#FFF8E8}
-.cover-smile{--cover:#C25E4A;--edge:#8C3A2B;--cover-ink:#FFF4EC}
-.cover-puppy{--cover:#6E5FA0;--edge:#493D74;--cover-ink:#F6F3FF}
-.cover-picnic{--cover:#B8742E;--edge:#834D12;--cover-ink:#FFF8E8}
-.cover-picnic-2{--cover:#4F7C5A;--edge:#33583D;--cover-ink:#F2FFF6}
-.cover-picnic-3{--cover:#47708C;--edge:#2E4E64;--cover-ink:#F4FAFF}
-.cover-picnic-4{--cover:#3D7A6B;--edge:#245247;--cover-ink:#F2FFF6}
-.cover-picnic-5{--cover:#7A5C9E;--edge:#513D6E;--cover-ink:#F6F0FF}
-.cover-guess{--cover:#B84A6B;--edge:#7E2F47;--cover-ink:#FFF0F4}
-.cover-wand{--cover:#6B4FC2;--edge:#44308C;--cover-ink:#F6F2FF}
-
-@media (max-width:980px){
-  .hero{grid-template-columns:1fr;gap:34px}
-  .hero h1{max-width:12ch}
-  .scene{height:clamp(280px,52vw,380px)}
-  .books{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:760px){
-  .shelf-head{display:block}
-  .shelf-head p{max-width:38ch;margin-top:10px;text-align:left}
-  .books{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .book{min-height:270px;padding:17px 14px 16px 24px}
-}
-@media (max-width:390px){
-  .page{padding-inline:14px}
-  .brand-name{font-size:17px}
-  .book{min-height:252px;padding:15px 12px 14px 22px}
-  .book-title{font-size:20px}
-  .book-desc{font-size:12px}
-  .book-count{font-size:10px;padding:5px 7px}
-}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-}
-</style>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="app.css">
+<script defer src="pictures.js"></script>
+<script defer src="sw-register.js"></script>
+<script defer src="shelf.js"></script>
 </head>
 <body>
-<div class="page">
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="Word Video 首页">
-      <span class="brand-mark" aria-hidden="true">🚣</span>
-      <span>
-        <span class="brand-name">Word Video</span>
-        <span class="brand-sub">单词动画</span>
-      </span>
+<main class="library">
+  <header><a href="index.html" class="brand"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#3862df" d="M2 8Q12 5 21 13Q31 5 42 8V35Q31 32 21 39Q13 32 2 35Z"/><path fill="#ffb723" d="M6 3Q15 3 21 10V31Q16 24 6 25Z"/><path fill="#81ccff" d="M38 3Q29 3 23 10V31Q28 24 38 25Z"/></svg>Word Video</a>
+    <button hidden id="save">离线下载</button></header>
+  <div role="status" id="notice"></div>
+  <section class="hero">
+    <h1>跟着故事学单词</h1>
+    <p id="intro">点点图片，听听美式发音</p>
+    <a id="start" href="zoo.html">开始学习</a>
+  </section>
+  <section id="shelf">
+    <div class="bar"><h2>故事书架</h2><span>19 个故事 · 285 个词条</span></div>
+    <nav id="filters" aria-label="选择故事分类" hidden><button aria-pressed="true">全部</button><button aria-pressed="false">动物</button><button aria-pressed="false">游戏</button><button aria-pressed="false">生活</button><button aria-pressed="false">出游</button></nav>
+    <div class="books">
+    <a class="book" href="zoo.html" data-group="动物" title="逛一圈动物园，看动物们做什么。">
+      <span class="cover tone3" data-picture="lion" aria-hidden="true">🦁</span>
+      <strong>动物园的一天</strong><span lang="en">A Day at the Zoo</span>
+      <span class="count">11 个词</span>
     </a>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div>
-        <h1>挑一个故事，<br>让单词<span class="highlight">动起来</span>。</h1>
-        <p class="lede">
-          <strong>19 个互动单词动画，285 个英文单词。</strong>
-          每个词都有专属动画、音标、中文释义，点一下还能听发音。
-        </p>
-        <a class="hero-cta" href="#shelf">去书架看看</a>
-      </div>
-
-      <div class="scene" aria-hidden="true">
-        <span class="scene-sun"></span>
-        <span class="cloud cloud-a"></span>
-        <span class="cloud cloud-b"></span>
-        <span class="scene-palm">🌴</span>
-        <span class="word-tag tag-gently">gently</span>
-        <span class="word-tag tag-stream">stream</span>
-        <span class="word-tag tag-merrily">merrily</span>
-        <span class="word-tag tag-dream">dream</span>
-        <span class="scene-boat">🛶</span>
-        <span class="scene-croc">🐊</span>
-      </div>
-    </section>
-
-    <section class="shelf-section" id="shelf" aria-labelledby="shelf-title">
-      <div class="shelf-head">
-        <h2 id="shelf-title">故事书架</h2>
-        <p>19 个故事，285 个单词。点击画面或 ▶ 听发音。</p>
-      </div>
-
-      <div class="books">
-        <a class="book cover-picnic" href="will-family-day-out-1.html" aria-label="打开 The Will Family's day out 1，威尔一家的出游（上）">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🧺</span>
-            <span class="book-count">14 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">The Will Family's day out 1</span>
-            <span class="book-cn">威尔一家的出游（上）</span>
-            <span class="book-desc">面包、零食和野餐垫，收拾好出发啦。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-picnic-2" href="will-family-day-out-2.html" aria-label="打开 The Will Family's day out 2，威尔一家的出游（下）">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🌧️</span>
-            <span class="book-count">16 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">The Will Family's day out 2</span>
-            <span class="book-cn">威尔一家的出游（下）</span>
-            <span class="book-desc">去野餐、装篮子，一路上的小插曲。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-picnic-3" href="will-family-day-out-3.html" aria-label="打开 The Will Family's day out 3，威尔一家的出游 3">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🚜</span>
-            <span class="book-count">14 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">The Will Family's day out 3</span>
-            <span class="book-cn">威尔一家的出游 3</span>
-            <span class="book-desc">到了农场，雨开始落下来，躲进稻草棚。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-picnic-4" href="will-family-day-out-4.html" aria-label="打开 The Will Family's day out 4，威尔一家的出游 4">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🛶</span>
-            <span class="book-count">17 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">The Will Family's day out 4</span>
-            <span class="book-cn">威尔一家的出游 4</span>
-            <span class="book-desc">在溪边找小船，划船顺流而下。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-picnic-5" href="will-family-day-out-5.html" aria-label="打开 The Will Family's day out 5，威尔一家的出游 5">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🍈</span>
-            <span class="book-count">10 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">The Will Family's day out 5</span>
-            <span class="book-cn">威尔一家的出游 5</span>
-            <span class="book-desc">在瓜田边找到小狗，一个大大的拥抱。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-guess" href="g1-take-a-guess.html" aria-label="打开 G1 Take a guess，猜一猜">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🧱</span>
-            <span class="book-count">15 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">G1 Take a guess</span>
-            <span class="book-cn">猜一猜</span>
-            <span class="book-desc">红积木藏在哪只手里？猜猜看。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-wand" href="g2-magic-wand.html" aria-label="打开 G2 Magic wand，魔法棒">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🪄</span>
-            <span class="book-count">10 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">G2 Magic wand</span>
-            <span class="book-cn">魔法棒</span>
-            <span class="book-desc">挥一挥魔法棒，轻敲、戳一戳，把东西变出来。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-guess" href="g3-tickle-monster.html" aria-label="打开 G3 Tickle monster，挠痒痒怪兽">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">👾</span>
-            <span class="book-count">13 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">G3 Tickle monster</span>
-            <span class="book-cn">挠痒痒怪兽</span>
-            <span class="book-desc">怪兽睡着了！挠挠小脚，看它会不会醒来。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-wand" href="g4-peek-a-boo.html" aria-label="打开 G4 Peek-a-boo，捉迷藏">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🫣</span>
-            <span class="book-count">13 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">G4 Peek-a-boo</span>
-            <span class="book-cn">捉迷藏</span>
-            <span class="book-desc">数完数，拉开窗帘，看看谁藏在后面。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-puppy" href="l10-my-best-friend.html" aria-label="打开 L10 My best friend，我的小狗朋友">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🐶</span>
-            <span class="book-count">12 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L10 My best friend</span>
-            <span class="book-cn">我的小狗朋友</span>
-            <span class="book-desc">和小狗做朋友，把回忆留在照片里。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-smile" href="l9-you-make-me-smile.html" aria-label="打开 L9 You make me smile，你让我微笑">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">😊</span>
-            <span class="book-count">22 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L9 You make me smile</span>
-            <span class="book-cn">你让我微笑</span>
-            <span class="book-desc">夸奖、勇敢和善意，都是闪光的时刻。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-farm" href="l8-im-a-little-farmer.html" aria-label="打开 L8 I'm a little farmer，小农夫的一天">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🚜</span>
-            <span class="book-count">22 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L8 I'm a little farmer</span>
-            <span class="book-cn">小农夫的一天</span>
-            <span class="book-desc">喂动物、挤牛奶、摘蔬菜，忙一天。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-pond" href="l7-five-little-ducks.html" aria-label="打开 L7 Five little ducks，五只小鸭子">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🐥</span>
-            <span class="book-count">20 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L7 Five little ducks</span>
-            <span class="book-cn">五只小鸭子</span>
-            <span class="book-desc">跟着小鸭子走过山丘，回到池塘。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-jungle" href="l6-row-your-boat.html" aria-label="打开 L6 Row your boat，丛林小河">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🚣</span>
-            <span class="book-count">17 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L6 Row your boat</span>
-            <span class="book-cn">丛林小河</span>
-            <span class="book-desc">乘一艘小船，穿过丛林河流。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-body" href="l5-go-away-mosquito.html" aria-label="打开 L5 Go away mosquito，蚊子包">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🦟</span>
-            <span class="book-count">16 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L5 Go away mosquito</span>
-            <span class="book-cn">蚊子包</span>
-            <span class="book-desc">认识身体、边界和可信任的大人。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-rain" href="l3-rain-rain-go-away.html" aria-label="打开 L3 rain rain go away，晴天雨天">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🌈</span>
-            <span class="book-count">17 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L3 rain rain go away</span>
-            <span class="book-cn">晴天雨天</span>
-            <span class="book-desc">从雨天走到晴天，天气会变。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-kitty" href="l2-i-have-a-pet-cat.html" aria-label="打开 L2 I have a pet cat，小猫的一天">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🐈</span>
-            <span class="book-count">13 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L2 I have a pet cat</span>
-            <span class="book-cn">小猫的一天</span>
-            <span class="book-desc">跟着小猫过完软软的一天。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-tree" href="L1%20Let%E2%80%99s%20go%20to%20the%20supermarket.html" aria-label="打开 L1 Let’s go to the supermarket，从种子到大树">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🌳</span>
-            <span class="book-count">13 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">L1 Let’s go to the supermarket</span>
-            <span class="book-cn">从种子到大树</span>
-            <span class="book-desc">一颗苹果种子，长成一棵树。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-        <a class="book cover-zoo" href="zoo.html" aria-label="打开 A Day at the Zoo，动物园的一天">
-          <span class="book-top">
-            <span class="book-emoji" aria-hidden="true">🦁</span>
-            <span class="book-count">11 words</span>
-          </span>
-          <span class="book-info">
-            <span class="book-title">A Day at the Zoo</span>
-            <span class="book-cn">动物园的一天</span>
-            <span class="book-desc">逛一圈动物园，看动物们做什么。</span>
-            <span class="book-open">翻开这本</span>
-          </span>
-        </a>
-
-      </div>
-    </section>
-  </main>
-
-</div>
-<script src="sw-register.js"></script>
+    <a class="book" href="l2-i-have-a-pet-cat.html" data-group="动物" title="跟着小猫过完软软的一天。">
+      <span class="cover tone1" data-picture="cat" aria-hidden="true">🐈</span>
+      <strong>小猫的一天</strong><span lang="en">L2 I have a pet cat</span>
+      <span class="count">13 个词</span>
+    </a>
+    <a class="book" href="l7-five-little-ducks.html" data-group="动物" title="跟着小鸭子走过山丘，回到池塘。">
+      <span class="cover tone2" data-picture="duck" aria-hidden="true">🐥</span>
+      <strong>五只小鸭子</strong><span lang="en">L7 Five little ducks</span>
+      <span class="count">20 个词</span>
+    </a>
+    <a class="book" href="g2-magic-wand.html" data-group="游戏" title="挥一挥魔法棒，轻敲、戳一戳，把东西变出来。">
+      <span class="cover tone1" data-picture="wand" aria-hidden="true">🪄</span>
+      <strong>魔法棒</strong><span lang="en">G2 Magic wand</span>
+      <span class="count">10 个词</span>
+    </a>
+    <a class="book" href="will-family-day-out-1.html" data-group="出游" title="面包、零食和野餐垫，收拾好出发啦。">
+      <span class="cover tone0" data-picture="basket" aria-hidden="true">🧺</span>
+      <strong>威尔一家的出游 1</strong><span lang="en">The Will Family's day out 1</span>
+      <span class="count">14 个词</span>
+    </a>
+    <a class="book" href="will-family-day-out-2.html" data-group="出游" title="去野餐、装篮子，一路上的小插曲。">
+      <span class="cover tone1" data-picture="apple" aria-hidden="true">🌧️</span>
+      <strong>威尔一家的出游 2</strong><span lang="en">The Will Family's day out 2</span>
+      <span class="count">16 个词</span>
+    </a>
+    <a class="book" href="will-family-day-out-3.html" data-group="出游" title="到了农场，雨开始落下来，躲进稻草棚。">
+      <span class="cover tone2" data-picture="barn" aria-hidden="true">🚜</span>
+      <strong>威尔一家的出游 3</strong><span lang="en">The Will Family's day out 3</span>
+      <span class="count">14 个词</span>
+    </a>
+    <a class="book" href="will-family-day-out-4.html" data-group="出游" title="在溪边找小船，划船顺流而下。">
+      <span class="cover tone3" data-picture="boat" aria-hidden="true">🛶</span>
+      <strong>威尔一家的出游 4</strong><span lang="en">The Will Family's day out 4</span>
+      <span class="count">17 个词</span>
+    </a>
+    <a class="book" href="will-family-day-out-5.html" data-group="出游" title="在瓜田边找到小狗，一个大大的拥抱。">
+      <span class="cover tone4" data-picture="dog" aria-hidden="true">🍈</span>
+      <strong>威尔一家的出游 5</strong><span lang="en">The Will Family's day out 5</span>
+      <span class="count">10 个词</span>
+    </a>
+    <a class="book" href="g1-take-a-guess.html" data-group="游戏" title="红积木藏在哪只手里？猜猜看。">
+      <span class="cover tone0" data-picture="block" aria-hidden="true">🧱</span>
+      <strong>猜一猜</strong><span lang="en">G1 Take a guess</span>
+      <span class="count">15 个词</span>
+    </a>
+    <a class="book" href="g3-tickle-monster.html" data-group="游戏" title="怪兽睡着了！挠挠小脚，看它会不会醒来。">
+      <span class="cover tone2" data-picture="monster" aria-hidden="true">👾</span>
+      <strong>挠痒痒怪兽</strong><span lang="en">G3 Tickle monster</span>
+      <span class="count">13 个词</span>
+    </a>
+    <a class="book" href="g4-peek-a-boo.html" data-group="游戏" title="数完数，拉开窗帘，看看谁藏在后面。">
+      <span class="cover tone3" data-picture="hide" aria-hidden="true">🫣</span>
+      <strong>捉迷藏</strong><span lang="en">G4 Peek-a-boo</span>
+      <span class="count">13 个词</span>
+    </a>
+    <a class="book" href="l10-my-best-friend.html" data-group="动物" title="和小狗做朋友，把回忆留在照片里。">
+      <span class="cover tone4" data-picture="puppy" aria-hidden="true">🐶</span>
+      <strong>我的小狗朋友</strong><span lang="en">L10 My best friend</span>
+      <span class="count">12 个词</span>
+    </a>
+    <a class="book" href="l9-you-make-me-smile.html" data-group="生活" title="夸奖、勇敢和善意，都是闪光的时刻。">
+      <span class="cover tone0" data-picture="heart" aria-hidden="true">😊</span>
+      <strong>你让我微笑</strong><span lang="en">L9 You make me smile</span>
+      <span class="count">22 个词</span>
+    </a>
+    <a class="book" href="l8-im-a-little-farmer.html" data-group="生活" title="喂动物、挤牛奶、摘蔬菜，忙一天。">
+      <span class="cover tone1" data-picture="carrot" aria-hidden="true">🚜</span>
+      <strong>小农夫的一天</strong><span lang="en">L8 I'm a little farmer</span>
+      <span class="count">22 个词</span>
+    </a>
+    <a class="book" href="l6-row-your-boat.html" data-group="生活" title="乘一艘小船，穿过丛林河流。">
+      <span class="cover tone3" data-picture="river" aria-hidden="true">🚣</span>
+      <strong>丛林小河</strong><span lang="en">L6 Row your boat</span>
+      <span class="count">17 个词</span>
+    </a>
+    <a class="book" href="l5-go-away-mosquito.html" data-group="生活" title="认识身体、边界和可信任的大人。">
+      <span class="cover tone4" data-picture="bug" aria-hidden="true">🦟</span>
+      <strong>蚊子包</strong><span lang="en">L5 Go away mosquito</span>
+      <span class="count">16 个词</span>
+    </a>
+    <a class="book" href="l3-rain-rain-go-away.html" data-group="生活" title="从雨天走到晴天，天气会变。">
+      <span class="cover tone0" data-picture="rain" aria-hidden="true">🌈</span>
+      <strong>晴天雨天</strong><span lang="en">L3 rain rain go away</span>
+      <span class="count">17 个词</span>
+    </a>
+    <a class="book" href="L1%20Let%E2%80%99s%20go%20to%20the%20supermarket.html" data-group="生活" title="一颗苹果种子，长成一棵树。">
+      <span class="cover tone2" data-picture="tree" aria-hidden="true">🌳</span>
+      <strong>从种子到大树</strong><span lang="en">L1 Let’s go to the supermarket</span>
+      <span class="count">13 个词</span>
+    </a>
+    </div>
+  </section>
+</main>
 </body>
 </html>
