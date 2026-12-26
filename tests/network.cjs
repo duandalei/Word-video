@@ -10,7 +10,46 @@ const serve = require('./server.cjs');
     page.setDefaultTimeout(7000);
     const errors = [];
     page.on('pageerror',e=>errors.push(e.message));
+    // Reproduce the WeChat recording: each cold audio request costs 3 s.
+    let packs = 0, singles = 0;
+    await page.route(/\.(mp3|bin)$/,async route=>{
+      if (route.request().url().endsWith('.bin')) packs++;
+      else singles++;
+      await new Promise(r=>setTimeout(r,3000));
+      await route.continue();
+    });
+    await page.goto(server.url+'g4-peek-a-boo.html');
+    await page.evaluate(()=>{
+      window.latencies = [];
+      let click;
+      document.addEventListener('click',()=>{click=performance.now();},true);
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function(...args) {
+        start.apply(this,args);
+        window.latencies.push(Math.round(performance.now()-click));
+      };
+    });
+    for (let i=0;i<7;i++) {
+      await page.tap(i===0 ? '#word' : '#next');
+      await page.waitForFunction(n=>window.latencies.length===n,i+1,{timeout:1200});
+      if (i<2) await page.waitForSelector('#chips button:nth-child('+(i+1)+').heard');
+    }
+    assert.equal(packs,1);
+    assert.equal(singles,0);
+    console.log('G4 click to Web Audio start (ms), 3000 ms audio delay:',await page.evaluate(()=>window.latencies));
+    await page.unrouteAll();
+    await page.route('**/*.bin',route=>route.abort());
+    await page.goto(server.url+'g4-peek-a-boo.html');
+    await page.locator('#chips button').nth(3).tap();
+    await page.waitForSelector('#chips button:nth-child(4).heard');
+    await page.unrouteAll();
     const calls = {};
+    // Exercise the old-page / missing-pack fallback as well as the fast path.
+    await page.route('**/zoo.html',async route=>{
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/<script type="application\/json" id="recordings">.*?<\/script>/,'');
+      await route.fulfill({response,body});
+    });
     await page.route('**/*.mp3',async route=>{
       const name = route.request().url().split('/').pop();
       calls[name]=(calls[name] || 0)+1;

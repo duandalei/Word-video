@@ -45,19 +45,33 @@ async function run(engine, url) {
     await page.goto(links[3]);
     await page.tap('#word');
     await page.waitForSelector('.heard');
+    await page.locator('#chips button').nth(3).tap();
+    await page.waitForSelector('#chips button:nth-child(4).heard');
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
-      const files = await (await caches.open('word-video-speech-1')).keys();
-      if (!window.AudioContext && !window.webkitAudioContext) return [files.length,'native media fallback'];
+      const files = new Map();
+      for (const link of await (await caches.open('word-video-v14')).keys()) {
+        if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
+        const html = await (await fetch(link)).text();
+        const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
+        const words = [...html.matchAll(/\bword:\s*"([^"]+)"/g)].map(m=>m[1]);
+        const pack = await (await fetch(info.pack)).arrayBuffer();
+        let offset = 0;
+        info.first.forEach((s,i)=>files.set(words[i],Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer));
+        info.sizes.forEach((size,i)=>{
+          files.set(words[i+2],pack.slice(offset,offset+size));
+          offset+=size;
+        });
+      }
+      if (!window.AudioContext && !window.webkitAudioContext) return [files.size,'native media fallback'];
       const audio = new (window.AudioContext || window.webkitAudioContext)();
       const measurements = [];
-      for (const req of files) {
-        const bytes = await (await fetch(req)).arrayBuffer();
+      for (const [word,bytes] of files) {
         const buffer = await new Promise((resolve,reject)=>audio.decodeAudioData(bytes,resolve,reject));
         const data = buffer.getChannelData(0);
         let peak=0, energy=0;
         for(const f of data) {peak=Math.max(peak,Math.abs(f));energy+=f*f;}
-        if (!(peak>0.01 && buffer.duration>0.2)) throw Error(req.url);
+        if (!(peak>0.01 && buffer.duration>0.2)) throw Error(word);
         measurements.push([buffer.duration,peak,10*Math.log10(energy/data.length),data.findIndex(x=>Math.abs(x)>.01)/buffer.sampleRate]);
       }
       await audio.close();

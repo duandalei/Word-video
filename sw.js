@@ -1,5 +1,5 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v13';
+const CACHE = 'word-video-v14';
 const MEDIA = 'word-video-speech-1';
 const shell = ['index.html','app.css','motions.css','lesson.js','audio.js','shelf.js',
   'pictures.js','voyage.svg','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
@@ -36,7 +36,7 @@ self.addEventListener('activate', event => {
   })());
 });
 
-async function cached(request, strict = false) {
+async function cached(request, strict = false, event) {
   const speech = new URL(request.url).pathname.endsWith('.mp3');
   const cache = await caches.open(speech ? MEDIA : CACHE);
   const hit = !(speech && request.cache === 'reload') && await cache.match(request);
@@ -44,7 +44,8 @@ async function cached(request, strict = false) {
   const response = await fetch(request);
   if (response.status === 200 && (!speech || !/text\/html/.test(response.headers.get('content-type')))) {
     const writing = cache.put(request, response.clone());
-    if (strict) await writing;
+    if (event) event.waitUntil(writing.catch(() => {}));
+    else if (strict) await writing;
     else await writing.catch(() => {});
   } else if (strict) throw Error('Incomplete download');
   return response;
@@ -76,10 +77,10 @@ self.addEventListener('fetch', event => {
   }
   const url = new URL(req.url);
   if (url.pathname.endsWith('/')) url.pathname += 'index.html';
-  if (!/\.(html|css|js|woff2|svg|png|json|mp3)$/.test(url.pathname)) return;
+  if (!/\.(html|css|js|woff2|svg|png|json|mp3|bin)$/.test(url.pathname)) return;
   if (req.mode === 'navigate') url.search = '';
   const resource = req.mode === 'navigate' ? new Request(url.href) : req;
-  event.respondWith(cached(resource).catch(async () => {
+  event.respondWith(cached(resource, false, event).catch(async () => {
     if (req.mode !== 'navigate') return Response.error();
     return new Response('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>这节课还没离线保存。请联网后刷新。</p><a href="index.html">回到故事书架</a>',
       {status:503, headers:{'Content-Type':'text/html; charset=utf-8'}});
