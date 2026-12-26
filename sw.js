@@ -1,5 +1,5 @@
 /* Word Video · Service Worker
-   目的：把整个站点（页面、字体、图标、253 个音频，共约 4.0MB）预缓存到本地，
+   目的：把整个站点（页面、字体、图标、278 个音频）预缓存到本地，
    首次在线打开后即可离线使用，之后打开不再依赖 GitHub Pages 的网络速度。
 
    策略：
@@ -10,10 +10,10 @@
    旧版本缓存在新版本激活时自动删除。
 */
 
-const VERSION = "v11";
+const VERSION = "v12";
 const CACHE_NAME = "word-video-" + VERSION;
 
-// 18 个页面
+// 20 个页面
 const PAGES = [
   "index.html",
   "will-family-day-out-1.html",
@@ -23,6 +23,8 @@ const PAGES = [
   "will-family-day-out-5.html",
   "g1-take-a-guess.html",
   "g2-magic-wand.html",
+  "g3-tickle-monster.html",
+  "g4-peek-a-boo.html",
   "L1 Let’s go to the supermarket.html",
   "l10-my-best-friend.html",
   "l2-i-have-a-pet-cat.html",
@@ -49,8 +51,33 @@ const ICONS = [
   "icons/icon-maskable-512.png"
 ];
 
-// 253 个单词音频
+// 278 个单词音频
 const AUDIO = [
+  "tickle-monster.mp3",
+  "sound-asleep.mp3",
+  "wake-up.mp3",
+  "pretend.mp3",
+  "tickle-your-head.mp3",
+  "wiggle-his-head.mp3",
+  "tickle-your-tummy.mp3",
+  "curl-up.mp3",
+  "tickle-your-feet.mp3",
+  "answer-my-question.mp3",
+  "tongue.mp3",
+  "armpit.mp3",
+  "butt.mp3",
+  "giggle.mp3",
+  "count.mp3",
+  "hide.mp3",
+  "start-to.mp3",
+  "go-and-hide.mp3",
+  "curtain.mp3",
+  "behind-the-clothes.mp3",
+  "pull-back.mp3",
+  "seeker.mp3",
+  "bookshelf.mp3",
+  "armchair.mp3",
+  "cushion.mp3",
   "a-hen-house.mp3",
   "a-lotus-flower.mp3",
   "a-lotus-leaf.mp3",
