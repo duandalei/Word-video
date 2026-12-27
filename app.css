@@ -261,3 +261,49 @@ h2{font-size:25px}
  #word,#cn,#ipa{padding-inline:4px}
  .controls button:not(#play){width:46px}
 }
+
+/* Calm paper for vocabulary, full-bleed artwork for actions with a setting. */
+.stage{
+  --wash-hue:175;
+  background-color:#edf7f6;
+  background-image:radial-gradient(ellipse at 45% 37%,#fffef9 3%,hsl(var(--wash-hue) 68% 95%) 74%,hsl(var(--wash-hue) 64% 91%));
+}
+.stage[data-kind=numbers]{background-image:linear-gradient(150deg,#f5fbff,#d9f5ef)}
+.stage[data-kind=anatomy]{background-image:radial-gradient(ellipse,#fffefa,#e6f3ff)}
+.stage[data-kind=landscape]{background-position:center 66%}
+.stage[data-kind=landscape]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fff9e510,#ffeeba10)}
+.stage .art{filter:drop-shadow(0 7px 5px #3347581c)}
+.stage .art img,.stage .art svg:not(.figure){width:min(62cqmin,1.5em);height:min(62cqmin,1.5em)}
+.stage #art .figure{height:82cqh;max-width:85cqw}
+.stage[data-kind=landscape] .art{
+  position:relative;top:9%;filter:drop-shadow(0 5px 3px #263b4238)
+}
+.stage[data-kind=landscape] .art img,.stage[data-kind=landscape] .art svg{width:49cqmin;height:49cqmin}
+.stage[data-place=stars] .art,.stage[data-place=park] .art{top:0}
+.stage:is([data-word="fly"],[data-word="sunny"]) .art{top:-9%}
+.stage:is([data-word="go fishing"],[data-word="go sunbathing"],[data-word="play with sand"],[data-word="snake"],[data-word="milk the cow"],[data-word="have a picnic"]) .art{top:14%}
+.stage[data-place=lilies]::after{
+  content:"";position:absolute;top:68%;width:47cqmin;height:6cqmin;
+  border:1.5px solid #d9ffffa6;border-radius:50%;z-index:-1;
+  animation:wavelet 3s ease-out infinite
+}
+.stage[data-place=lilies] .art{top:2%}
+.stage[data-word="swing"] .pendulum{transform-origin:69px 0}
+.stage .actor>svg{display:block}
+.stage .actor .pet,.stage .actor .kid{filter:drop-shadow(0 1.5px 1px #35294426)}
+.stage .actor .duck-head{transform-origin:119px 101px;animation:duckLook 4s ease-in-out infinite}
+.actor .duck-wing{transform-origin:110px 127px}
+.actor .duck-foot{transform-box:fill-box;transform-origin:center top}
+.actor .bob{animation:drift 3.4s ease-in-out infinite}
+.actor .ripple{transform-box:fill-box;transform-origin:center;animation:wavelet 2.9s ease-out infinite}
+.actor .second{animation-delay:-1.45s}
+@keyframes drift{50%{transform:translateY(-2px)}}
+@keyframes duckLook{50%{transform:rotate(-4deg)}}
+@keyframes wavelet{0%{opacity:0;transform:scale(.8)}25%{opacity:.75}100%{transform:scale(1.24,1.35);opacity:0}}
+@media(prefers-color-scheme:dark){
+ .stage:not([data-kind=landscape]){background-image:radial-gradient(ellipse,hsl(var(--wash-hue) 26% 32%),#1c3446)}
+ .stage[data-kind=numbers] text{fill:#fff7dc}
+}
+@media(max-height:500px) and (min-width:510px){
+  .stage{height:100%;min-height:40svh}
+}

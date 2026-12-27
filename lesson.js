@@ -86,7 +86,7 @@
     void art.offsetWidth;
     art.classList.add('anim-' + item.anim);
     if (item.anim === 'grow') companion.classList.add('anim-shrink');
-    const effects = art.querySelector('img') ? ['✦','✧','✦'] : item.fx || [];
+    const effects = ['shine','photo','zap'].includes(item.anim) ? ['✦','✧','✦'] : [];
     effects.slice(0, 3).forEach((symbol, n) => {
       const particle = document.createElement('i');
       particle.textContent = symbol;

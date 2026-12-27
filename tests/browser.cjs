@@ -52,7 +52,7 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v15')).keys()) {
+      for (const link of await (await caches.open('word-video-v16')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
@@ -111,14 +111,28 @@ async function run(engine, url) {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.setViewportSize({width:390,height:844});
     await context.setOffline(true);
+    const totals={};
     for (const href of links) {
       await page.goto(href);
-      await page.evaluate(async ()=>{
+      const kinds=await page.evaluate(async ()=>{
         const art = document.querySelector('#art');
+        const stage=art.parentElement;
+        const result=[];
         for (const chip of document.querySelectorAll('#chips button')) {
           chip.click();
-          const url=getComputedStyle(art.parentElement).backgroundImage.split('"')[1];
-          if(!url || !(await caches.match(url))) throw Error('Missing setting: '+chip.textContent);
+          const {kind,word,place}=stage.dataset;
+          const background=getComputedStyle(stage).backgroundImage;
+          if(!kind || word!==document.querySelector('#word').textContent)throw Error('Stale scene: '+chip.textContent);
+          result.push(kind);
+          if(kind==='landscape'){
+            const url=background.split('"')[1];
+            if(!place || !url?.endsWith('/art/'+place+'.webp') || !(await caches.match(url)))throw Error('Missing setting: '+word);
+            const img=new Image();
+            img.src=url;
+            await img.decode();
+          }else if(background.includes('url(')||place) throw Error('Unexpected scenery: '+word);
+          if(word==='in the pond' && (!art.querySelector('.ripple')||art.querySelector('.duck-foot')))throw Error('Swimming pose missing');
+          if(kind==='numbers' && art.querySelectorAll('.mini').length!==Number(art.querySelector('text').textContent))throw Error('Wrong count: '+word);
           await Promise.all([...art.querySelectorAll('img')].map(img=>img.decode()));
           for(const image of art.querySelectorAll('image')) {
             if(!(await caches.match(image.getAttribute('href')))) throw Error('Missing prop: '+chip.textContent);
@@ -127,9 +141,12 @@ async function run(engine, url) {
           if(art.classList.contains('actor') && !art.querySelector('#animal') &&
              !art.getAnimations({subtree:true}).some(a=>a.id==='action')) throw Error('Missing motion: '+chip.textContent);
         }
+        return result;
       });
+      for(const kind of kinds)totals[kind]=(totals[kind]||0)+1;
     }
-    console.log(engine,'offline artwork and full motion OK');
+    assert.equal(Object.values(totals).reduce((a,b)=>a+b),285);
+    console.log(engine,'offline artwork and full motion OK',totals);
     assert.deepEqual(errors,[]);
     assert(requests.every(x=>x.startsWith(url)));
   } finally {await browser.close();}

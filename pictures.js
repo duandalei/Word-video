@@ -54,13 +54,60 @@
   };
   document.querySelectorAll('[data-picture]').forEach(el => window.drawPicture(el,el.dataset.picture));
 })();
-// Each lesson shares a setting. Only the active word mounts a character.
+// Only the active word mounts scenery and motion.
 (() => {
   const file=decodeURIComponent(location.pathname.split('/').pop()).toLowerCase();
   const lesson=file.startsWith('will-') ? 'w'+file.at(-6) : file.split(/[- .]/)[0];
-  const places={zoo:'forest',g1:'room',g2:'magic',g3:'bedroom',g4:'room',
-    l1:'orchard',l2:'room',l3:'rain',l5:'field',l6:'river',l7:'pond',l8:'farm',l9:'field',l10:'room',
-    w1:'field',w2:'field',w3:'farm',w4:'creek',w5:'melons'};
+  // Full landscapes locate an action. Unlisted words get a quiet, contrasting wash.
+  const settings = {
+    zoo:{forest:['zoo','elephant','stomp'],hills:['kangaroo'],canopy:['swing'],trail:['monkey'],
+      ice:['waddle','penguin','fall off']},
+    g1:{room:['hide the block','check']},
+    g2:{magic:['turn into','zap'],stars:['wand']},
+    g3:{nursery:['sound asleep','curl up'],bedroom:['wake up'],magic:['tickle monster']},
+    g4:{room:['go and hide','seeker'],bedroom:['look for']},
+    l1:{garden:['start','sprout'],orchard:['sapling','young and thin','tall and strong','lots of leaves'],park:['sunshine']},
+    l2:{room:['pet','naughty kitty'],cushion:['soft kitty','purr'],field:['fast and quick','warm kitty'],
+      kitchen:['hungry kitty','thirsty kitty'],nursery:['quiet kitty']},
+    l3:{rain:['rainy','come again another day'],park:['sunny','windy','play with a water gun'],
+      picnic:['have a picnic'],beach:['play with sand','go sunbathing'],lake:['go fishing'],lagoon:['go swimming'],
+      field:['go square dancing']},
+    l5:{garden:['mosquito'],room:['trusted adult']},
+    l6:{river:['row'],creek:['crocodile'],lake:['boat'],stars:['dream'],trail:['mouse','hare'],canopy:['owl','squirrel']},
+    l7:{cottage:['go out one day'],hills:['over the hills'],road:['far away'],dusk:['come back'],
+      lagoon:['in the pond'],trail:['an adventure'],nest:['baby duckling'],lake:['ducklings'],lilies:['a lotus flower','a lotus leaf']},
+    l8:{garden:['work hard','pick the vegetables'],farm:['feed','milk the cow','collect the eggs'],
+      field:['all the farm animals','harvest the crop'],hills:["experience a farm's day"]},
+    l9:{orchard:['grow'],stars:['shining moments'],park:['get up by yourself after falling']},
+    l10:{room:['puppy','parents'],park:['play all day together'],cushion:['my best friend'],
+      kitchen:['take good care of'],road:['leave'],nursery:['miss him']},
+    w1:{field:['snake'],park:['bubble maker']},
+    w2:{picnic:['go on a picnic'],park:['do morning exercise first'],room:['pack the basket'],
+      field:['near'],rain:['wet'],hills:['straw shelter']},
+    w3:{field:['arrive at the farm'],rain:['begin to fall','a straw shelter'],park:['fly'],farm:['wave','sing']},
+    w4:{trail:['look around'],picnic:['by the basket'],field:['near the shelter'],creek:['point to the stream','a small boat','row down the stream'],
+      river:['row the boat'],lake:['row']},
+    w5:{melons:['find','sniffing','the melon patch'],field:['wag'],trail:['help'],dusk:['a big hug']}
+  };
+  const settingFor = new Map();
+  for(const [place,words] of Object.entries(settings[lesson] || {})){
+    for(const word of words)settingFor.set(word,place);
+  }
+  function backdrop(root,item,type){
+    const stage=root.parentElement;
+    const place=settingFor.get(item.word);
+    const kind=place?'landscape':type==='count'?'numbers':item.part?'anatomy':type?'gesture':'object';
+    stage.dataset.kind=kind;
+    stage.dataset.place=place||'';
+    stage.dataset.word=item.word;
+    stage.style.backgroundImage=place?'url(art/'+place+'.webp)':'';
+    // Use a low saturation tint across the colour wheel from the main illustration.
+    const rgb=parseInt((item.color||'#ffc146').slice(1),16);
+    const r=rgb>>16,g=rgb>>8&255,b=rgb&255;
+    const hue=Math.round(Math.atan2(1.732*(g-b),2*r-g-b)*180/Math.PI)+180;
+    stage.style.setProperty('--wash-hue',hue);
+    return place;
+  }
   const props=['pumpkin','cabbage','carrots','cherry','tomato','red pepper','avocado','kiwi fruit','celery','broccoli',
     'pineapple','corn','fresh milk','collect the eggs','harvest the crop','cupcake','lollipop','snack','a picnic mat',
     'sunglasses','a frisbee','camera','bike','hat','the melon patch',
@@ -84,7 +131,7 @@
   const ink='#25223e', cream='#fff4d8', gold='#ffae2f', pink='#ff8993', fur='url(#fur)';
   const stroke=(d,c,w)=>path(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round"`);
   const eye=x=>group('eyelid',oval(x,115,12,16,'white')+oval(x,116,10,14,ink)+oval(x-3,110,4,4,'white')+oval(x+4,122,2,2,'#9cefff'));
-  const shadow=oval(150,253,92,12,'#14374a44');
+  const shadow=oval(150,253,89,10,'#19354124')+oval(150,255,66,6,'#22314526');
   const colors={penguin:['#587aa6','#142449'],monkey:['#dc9253','#713524'],kangaroo:['#ffcb79','#aa4f26'],
     cat:['#ffce69','#eb6a26'],dog:['#ffa94a','#903e21'],duck:['#fff486','#ffae13'],monster:['#db9bff','#6939c8'],
     mouse:['#dbd9f6','#776cad'],hare:['#fffaf2','#e9a891'],owl:['#f5ad75','#9e5236'],lion:['#ffdc72','#f39218'],squirrel:['#ffa953','#a73a15']};
@@ -132,7 +179,7 @@
   }
   function tree(i){
     const h=[0,26,54,42,105,140,173,163][i]||155;
-    return oval(150,246,105,21,'#875331')+group('stem',stroke('M150 245v-'+h,i<5?'#739931':'#915122',i<6?9:22)+
+    return oval(150,246,68,11,'#5e301c55')+group('stem',stroke('M150 245v-'+h,i<5?'#739931':'#915122',i<6?9:22)+
       (i<5?path(`M151 ${258-h}q-73 3-73-49 70-2 73 49q67-1 76-61-75 1-76 61`,'#6abc31'):
       [0,1,2,3,4].map(j=>oval(150+Math.cos(j*1.257)*48,250-h+Math.sin(j*1.257)*34,52,49,['#59ac37','#36843f','#409e36','#7abc31','#99d531'][j])).join('')+oval(150,250-h,50,38,'#75bc32')));
   }
@@ -162,12 +209,58 @@
     return null;
   }
   const image=(id,x,y,size)=>`<image href="art/item${id}.webp" x="${x}" y="${y}" width="${size}" height="${size}"/>`;
+  // Local coordinates: the waterline is y=155, walking feet touch y=192.
+  function waterline(x,y,width){
+    const ring=cls=>`<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${width}" ry="${width*.13}" fill="none" stroke="#edffff" stroke-width="1.6"/>`;
+    return oval(x,y,width*.88,width*.115,'#0c526939')+ring('ripple')+ring('ripple second');
+  }
+  const duckPaint=`<defs>
+    <radialGradient id="down" cx=".33" cy=".22" r=".81">
+      <stop stop-color="#fffca7"/><stop offset=".47" stop-color="#ffe14c"/><stop offset=".81" stop-color="#ffbd25"/><stop offset="1" stop-color="#f88d24"/>
+    </radialGradient>
+    <linearGradient id="bill" x2=".2" y2="1"><stop stop-color="#ffbd43"/><stop offset="1" stop-color="#f25b13"/></linearGradient>
+    <linearGradient id="mirror" x2="0" y2="1"><stop stop-color="#ffe884" stop-opacity=".55"/><stop offset="1" stop-color="#ffcc40" stop-opacity="0"/></linearGradient>
+    <clipPath id="waterCut"><path d="M0 -10H210V155Q100 169 0 155Z"/></clipPath>
+  </defs>`;
+  function duck(swimming){
+    const yellow='url(#down)';
+    const feet=[71,116].map((x,i)=>group('duck-foot f'+i,stroke('M'+x+' 155v28','#ee731b',8)+
+      path('M'+(x-8)+' 183q4-9 20-5q28 4 14 12q-38 7-34-7','url(#bill)'))).join('');
+    const body=path('M20 99Q40 116 72 102C105 86 165 96 164 135C163 177 60 192 31 147Q21 133 20 99',yellow)+
+      path('M51 151Q101 171 151 136Q142 172 90 170Q64 170 51 151','#fff0a9')+
+      group('duck-wing',path('M34 122Q54 126 72 117C104 104 127 137 99 150Q75 164 46 146L59 145Q42 142 34 122',yellow)+
+        stroke('M50 128q17-1 28-7','#fffaad',4));
+    const face=group('duck-head',
+      path('M76 93C54 57 79 25 109 24Q99 17 103 11Q117 11 124 22Q135 9 144 15L137 24C171 25 184 63 174 88Q166 115 128 116Q94 116 76 93',yellow)+
+      stroke('M83 49Q89 36 105 33','#fffec0',4)+
+      oval(98,87,13,7,'#ff9e58')+
+      group('eyelid',oval(116,67,13,17,'#fffcee')+oval(119,68,10,14,ink)+oval(116,62,4,4,'white')+oval(123,74,2,2,'#80d4ef')+
+        oval(161,66,8,13,'#fffcee')+oval(163,66,7,11,ink)+oval(161,62,3,3,'white'))+
+      path('M138 85Q150 74 166 81Q179 86 187 82Q178 104 154 104Q144 102 138 85','#a03f1b')+
+      path('M141 92Q158 101 184 86Q165 111 150 103Z','#ff821c')+
+      path('M137 86Q148 72 161 78Q171 83 182 80Q192 79 188 85Q155 98 137 86','url(#bill)')+oval(157,81,3,1.5,'#b45410'));
+    if(!swimming)return oval(100,192,70,7,'#4231233b')+group('walker',feet+body+face);
+    return waterline(99,156,94)+
+      path('M36 160Q116 150 165 159L151 170L169 176L152 184L161 195L111 219L93 186L58 182L69 175Z','url(#mirror)')+
+      '<g clip-path="url(#waterCut)">'+group('bob',body+face)+'</g>'+
+      stroke('M28 155q18 2 28 5m9 1q48 6 90-4m8-1 10-2M96 175l27 1m11 12 14-1','#e7ffff',2);
+  }
+  function duckScene(w){
+    const place=(x,y,s,swim,reverse=false)=>`<g transform="translate(${x} ${y}) scale(${reverse?-s:s} ${s}) translate(-100 ${swim?-156:-192})">${duck(swim)}</g>`;
+    if(w==='ducklings')return duckPaint+group('flock',place(194,154,.54,true)+place(80,190,.59,true)+place(187,233,.72,true));
+    if(w==='in the pond')return duckPaint+group('flock',place(141,192,.96,true));
+    if(w==='baby duckling')return duckPaint+place(150,198,.76,false)+
+      path('M91 156L117 165L134 146L159 168L181 151L209 158Q206 215 149 216Q100 217 91 156','#fff4d2','stroke="#d99249" stroke-width="2"');
+    const [x,y,s]=({'go out one day':[162,248,.82],'over the hills':[140,216,.74],
+      'far away':[147,176,.39],'come back':[139,249,.88],'an adventure':[165,253,.83]})[w];
+    return duckPaint+group('journey',place(x,y,s,false,w==='come back'));
+  }
   function counting(n){
     const duck=oval(0,4,18,13,'#ffb820')+oval(7,-7,12,12,'#ffe155')+
       oval(11,-9,2,2,ink)+oval(20,-5,6,3,'#eb6826')+oval(-6,5,9,5,'#fff084');
-    return path('M17 76H283V277H17Z','#e4fcffce','stroke="#fff" stroke-width="3"')+
-      `<text x="150" y="66" font-family="Baloo" font-size="74" text-anchor="middle" fill="#133858" stroke="white" stroke-width="6" paint-order="stroke">${n}</text>`+
-      Array.from({length:n},(_,j)=>`<g transform="translate(${45+j%5*51} ${106+Math.floor(j/5)*48})">${group('mini',duck)}</g>`).join('');
+    const startY=106+(4-Math.ceil(n/5))*21;
+    return `<text x="150" y="${startY-40}" font-family="Baloo" font-size="74" text-anchor="middle" fill="#133858">${n}</text>`+
+      Array.from({length:n},(_,j)=>`<g transform="translate(${45+j%5*51} ${startY+Math.floor(j/5)*48})">${group('mini',lesson==='l7'?duck:image(72,-20,-20,40))}</g>`).join('');
   }
   function child(w,shirt='#03a899'){
     const skin='#ffc394',hair='#6c3221',sad=['cry','feel worried','scream'].includes(w);
@@ -190,7 +283,8 @@
     if(type==='child'){
       if(['parents','trusted adult','help'].includes(w))return '<g transform="translate(-29 16) scale(.9)">'+child('wave')+'</g>'+
         (w==='parents'?'<g transform="translate(69 16) scale(.9)">':'<g transform="translate(119 94) scale(.6)">')+child('wave','#f97b58')+'</g>';
-      const cue=w==='sing'?image(95,205,20,69):w==='say'?image(98,198,5,76):w==='ask'?'<text x="215" y="70" fill="#ffe54d" font-size="65" stroke="#584163" stroke-width="2">?</text>':w==='go swimming'?image(93,-3,81,305):'';
+      if(w==='go swimming')return '<clipPath id="surface"><rect width="300" height="168"/></clipPath><g clip-path="url(#surface)">'+child(w)+'</g>'+stroke('M68 166q40 5 82 1t85-2','#f3ffff',4);
+      const cue=w==='sing'?image(95,205,20,69):w==='say'?image(98,198,5,76):w==='ask'?'<text x="215" y="70" fill="#126c7e" font-size="65">?</text>':'';
       return child(w)+group('cue',cue);
     }
     if(type==='pair'){
@@ -216,7 +310,7 @@
     if(type==='window'){
       const curtain=path('M26 51H126Q94 146 63 159L100 237H26Z','#0e9995')+stroke('M35 156l28 3','#fac350',12);
       return path('M23 45H277V245H23Z','#fde5b2')+path('M38 62H262V230H38Z','#91d9fb')+
-        '<g transform="translate(50 65) scale(.66)">'+animal('cat',w)+'</g>'+
+        (lesson==='l3'?image(60,78,68,144):'<g transform="translate(50 65) scale(.66)">'+animal('cat',w)+'</g>')+
         group('leftPanel',curtain)+'<g transform="translate(300 0) scale(-1 1)">'+group('rightPanel',curtain)+'</g>'+
         stroke('M16 44H284','#a55c28',12)+stroke('M19 244H281','#a55c28',14);
     }
@@ -226,7 +320,7 @@
     if(type==='weather')return group('cloud',image(w==='thunder'?61:60,53,12,194))+
       Array.from({length:12},(_,i)=>group('drop',stroke('M'+(67+i%6*34)+' '+(178+Math.floor(i/6)*35)+'l-6 15','#94efff',6))).join('');
     if(type==='magic')return group('wand',stroke('M63 234L168 128','#643790',16)+stroke('M63 234L89 208','#ffc951',16)+image(72,111,51,111))+
-      group('spark',image(25,185,166,79));
+      (w==='wand'?'':group('spark',image(25,185,166,79)));
   }
   function boat(){
     return group('hull',path('M30 175Q150 200 270 175L226 233H75Z','#b95025','stroke="#723723" stroke-width="4"')+
@@ -234,10 +328,33 @@
       group('oar',stroke('M107 135L189 231','#7c421f',10)+stroke('M170 208L203 245','#f2ab4b',21)))+
       stroke('M35 240q29-11 58 0t58 0 58 0 58 0','#e4ffff',6);
   }
-  const cues={'hungry kitty':'🐟','thirsty kitty':'🥛','warm kitty':'☀️','quiet kitty':'🤫','soft kitty':'☁️','purr':'♥',
-    'play all day together':'🎾','take good care of':'🥣','my best friend':'❤️','miss him':'💭','happy and sweet':'💕',
-    'sniffing':'🌼','a big hug':'❤️','monkey':'🍌','sound asleep':'💤','wake up':'⏰','pretend':'🎭','answer my question':'❓',
-    'go out one day':'☀️','over the hills':'⛰️','an adventure':'🧭','squirrel':'🌰','squeak':'♪','bravery':'🛡️'};
+  function accessory(w){
+    if(w==='hungry kitty'||w==='thirsty kitty'||w==='take good care of'){
+      const food=w==='hungry kitty'?oval(239,227,26,10,'#73b5ca')+path('M256 227l21-10v20Z','#517fb8')+oval(226,225,2,2,ink):
+        w==='thirsty kitty'?oval(237,231,37,7,'white'):[219,233,247,259].map(x=>oval(x,228,9,8,'#965332')).join('');
+      return oval(237,259,45,6,'#47281333')+oval(237,231,42,9,'#a23827')+food+
+        path('M195 231Q237 244 279 231L266 257Q237 264 208 257Z','#f56545')+stroke('M198 233q42 10 78 0','#ffe1af',4);
+    }
+    if(w==='play all day together')return oval(250,257,32,6,'#17354933')+group('ball',oval(250,230,27,27,'#b5dc37')+
+      stroke('M234 209q35 12 29 44','#fffbd6',4));
+    if(w==='sniffing')return stroke('M253 252q7-11 0-40','#57964b',4)+image(63,228,185,47);
+    if(w==='my best friend'||w==='happy and sweet'||w==='a big hug')return group('cue',image(73,197,21,71));
+    if(w==='bravery')return image(74,180,164,78);
+    if(w==='miss him')return image(96,196,2,88);
+    if(w==='squeak')return image(95,222,57,59);
+    if(w.startsWith('tickle your'))return group('tickle',image(77,15,w.includes('head')?65:w.includes('feet')?212:148,78));
+    if(w==='squirrel')return group('cue',oval(196,202,19,23,'#ac582d')+oval(196,189,23,10,'#633421')+stroke('M196 185l6-9','#693121',6));
+    if(w==='sound asleep'||w==='quiet kitty')return group('cue','<text x="206" y="56" font-size="32" font-family="Baloo" fill="#fffde4">z<tspan dy="-13" font-size="42">Z</tspan></text>');
+    if(w==='soft kitty')return '';
+    if(w==='monkey')return path('M99 190Q141 254 194 189Q159 284 99 190','#ffdb38','stroke="#e99115" stroke-width="4"');
+    const cues={purr:'♥','wake up':'⏰','pretend':'🎭','answer my question':'❓'};
+    return cues[w]?group('cue',`<text x="221" y="70" font-size="43" fill="#ed5467">${cues[w]}</text>`):'';
+  }
+  function perch(){
+    return path('M-190 249Q104 222 242 248T500 200L500 249Q354 326 153 271L-190 294Z','#85482a')+
+      stroke('M-180 249Q104 222 242 248T500 200','#c98342',12)+
+      path('M44 244Q-10 232-15 190Q41 191 44 244M271 253Q275 193 334 207Q310 257 271 253','#57a535');
+  }
   function controller(root,type,w){
     const play=(sel,frames,ms=1050,repeat=1,delay=0)=>{
       if(reduce.matches)return;
@@ -249,7 +366,24 @@
     function perform(){
       for(const anim of root.getAnimations({subtree:true}))if(anim.id==='action')anim.cancel();
       const before=new Set(root.getAnimations({subtree:true}));
-      if(type==='count'){
+      if(type==='duck'){
+        const routes={
+          'go out one day':['translate(-72px,-30px)','none'],
+          'over the hills':['none','translate(65px,65px) scale(.61)','translate(113px,76px) scale(.36)'],
+          'far away':['none','translate(96px,96px) scale(.35)'],
+          'come back':['translate(171px,89px) scale(.27)','none'],
+          'an adventure':['translate(-48px,-6px)','translate(-18px,-12px)','none']
+        };
+        if(routes[w]){
+          play('.journey',routes[w],2080);
+          play('.duck-foot.f0',['none','translate(6px,-9px)','none'],520,4);
+          play('.duck-foot.f1',['none','translate(6px,-9px)','none'],520,4,245);
+          play('.walker',['none','translateY(-4px)','none'],260,8);
+        }
+        play('.flock',['translateX(-28px)','translateX(8px)','none'],2350);
+        turn('.duck-wing',23,560,3);
+        turn('.duck-head',-10,910,2);
+      }else if(type==='count'){
         root.querySelectorAll('.mini').forEach((node,i)=>{
           if(!reduce.matches)node.animate([{transform:'translateY(0)'},{transform:'translateY(-8px)'},{transform:'translateY(0)'}],{duration:380,delay:i*72});
         });
@@ -294,16 +428,15 @@
         turn('.oar',-65,900,2);turn('.hull',-6,900,2);
       }else if(w==='swing'){
         play('.pendulum',['rotate(0)','rotate(23deg)','rotate(-23deg)','rotate(16deg)','rotate(0)'],2450);
-        turn('.arm',-116,2000);
+        turn('.arm:not(.other)',-65,800,3);
       }else if(w==='fall off'){
         play('.pet',['none','translateX(22px) rotate(15deg)','translate(62px,90px) rotate(85deg)','translate(62px,90px) rotate(85deg)','none'],2100);
         play('.splash',['scale(0)','scale(1)','scale(0)'],850,1,650);
-      }else if(w==='waddle'||type==='duck'){
+      }else if(w==='waddle'){
         play('.pet',['none','translateX(-21px) rotate(-10deg)','translateX(0) rotate(8deg)','translateX(21px) rotate(-8deg)','none'],1900);
         play('.step:not(.other)',['none','translateY(-12px)','none'],490,3);
         play('.step.other',['none','translateY(-12px)','none'],490,3,245);
-        if(w==='far away')play('.pendulum',['none','scale(.35)','none'],2200);
-        if(w==='come back')play('.pendulum',['scale(.3)','scale(1)'],1700);
+
       }else if(w==='kangaroo'||w==='hare'||w==='wake up'||w==='pet'){
         play('.pet',['none','scale(1.12,.8)','translateY(-34px) scale(.95,1.05)','scale(1.04,.93)','none'],980,2);
         turn('.flap',14,490,4);
@@ -324,6 +457,8 @@
         turn('.arm:not(.other)',w==='monkey'?-156:-68,680,3);
         turn('.wag',-34,340,5);
       }
+      play('.tickle',['none','translateX(25px)','none'],360,5);
+      play('.ball',['none','translateY(-98px)','none'],820,2);
       play('.cue',['scale(.75)','scale(1.15)','scale(1)'],750,2);
       for(const anim of root.getAnimations({subtree:true}))if(!before.has(anim))anim.id='action';
     }
@@ -331,28 +466,38 @@
   }
   window.paintScene=(root,item,i)=>{
     const w=item.word;
-    let place=places[lesson]||'field';
-    if(lesson==='zoo'&&i>=6)place='ice';
-    if(lesson==='l3'&&i>=7)place='field';
-    if(lesson==='w3'&&i>0&&i<4)place='rain';
-    root.parentElement.style.backgroundImage='url(art/'+place+'.webp)';
-    if(lesson==='zoo'&&(i===1||i===2)&&window.mountElephant)return window.mountElephant(root,i===2);
     const type=cast(item,i);
+    const place=backdrop(root,item,type);
+    if(lesson==='zoo'&&(i===1||i===2)&&window.mountElephant)return window.mountElephant(root,i===2);
     const prop=type ? -1 : variants[w]??props.indexOf(w);
     if(prop>=0){
       root.innerHTML='<img alt="" src="art/item'+prop+'.webp">';
       root.firstChild.onerror=()=>{ if(root.firstChild?.tagName==='IMG' && root.firstChild.getAttribute('src')==='art/item'+prop+'.webp')root.textContent=item.art; };
-      if([13,14,45,56,57,58,59,60,72,73].includes(prop))root.nextElementSibling.hidden=true;
+      root.nextElementSibling.hidden=true;
     }
     if(!type)return;
-    const cue=cues[w]||(w.startsWith('tickle your')?'☝️':'');
     let content=type==='count'?counting(Number(item.art)||5):vignette(type,w);
-    if(!content)content=type==='gate'?zooGate():type==='tree'?tree(w==='grow'?6:i):type==='boat'?boat():animal(type,w);
-    if(w==='swing')content=stroke('M69 -20Q40 54 78 179','#3f7625',8)+path('M62 66Q8 61 25 106Q62 101 62 66','#82ba37')+content;
-    if(w==='ducklings')content='<g transform="translate(76 60) scale(.54)">'+content+'</g>'+[0,1,2].map(j=>`<g transform="translate(${j*85+14} 184) scale(.34)">${content.replace(/<defs>.*?<\/defs>/,'')}</g>`).join('');
-    const accent=cue?`<text x="233" y="${w.includes('head')?78:w.includes('feet')?257:210}" class="cue" font-size="49" fill="#ed5467">${cue}</text>`:'';
+    if(!content&&type!=='duck')content=type==='gate'?zooGate():type==='tree'?tree(w==='grow'?6:i):type==='boat'?boat():animal(type,w);
+    if(w==='swing')content=stroke('M69 -20Q40 54 78 203','#3f7625',8)+path('M62 66Q8 61 25 106Q62 101 62 66','#82ba37')+content;
+
+    const accent=accessory(w);
     const splash=w==='fall off'?'<g class="splash" transform="scale(0)">'+path('M110 292Q55 215 152 268Q136 189 192 255Q253 185 234 260Q316 219 273 293Z','#6ee7ff','stroke="white" stroke-width="5"')+'</g>':'';
-    root.innerHTML='<svg viewBox="0 0 300 300" aria-hidden="true">'+shadow+group('pendulum',content)+accent+splash+'</svg>';
+    const pose=place?({
+      canopy:[.67,245],cushion:[.72,204],nursery:[.71,244],kitchen:[.68,246],
+      road:[.67,243],ice:[.75,249],room:[.79,252],bedroom:[.77,246],
+      lake:[.81,218],river:[.78,221],creek:[.72,221],lagoon:[.77,201]
+    }[place] || [.77,246]):[.9,265];
+    const [size,baseline]=pose;
+    const onWater=type==='boat'||w==='go swimming';
+    const standing=['child','gate','tree','box','penguin','cat','dog','monster','monkey','kangaroo','mouse','owl','squirrel','hare','lion'].includes(type);
+    const feet=w==='go swimming'?168:253;
+    const y=standing||onWater?baseline-feet*size:150*(1-size);
+    const branch=place==='canopy'&&w!=='swing'?perch():'';
+    const anchor=onWater?waterline(150,w==='go swimming'?168:238,115):standing&&w!=='swing'?shadow:'';
+    const layer=branch+anchor+group('pendulum',content)+accent+splash;
+    const art=type==='duck'?duckScene(w):type==='count'?content:
+      `<g transform="translate(${150*(1-size)} ${y}) scale(${size})">${layer}</g>`;
+    root.innerHTML='<svg viewBox="0 0 300 300" aria-hidden="true">'+art+'</svg>';
     return controller(root,type,w);
   };
 })();
