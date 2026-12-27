@@ -1,6 +1,21 @@
 (() => {
   const $ = id => document.getElementById(id);
   const books = [...document.querySelectorAll('.book')];
+  // Keep distant covers off the network even on browsers with a large lazy-load margin.
+  const reveal = image => {
+    image.src = image.dataset.src;
+    image.removeAttribute('data-src');
+  };
+  const covers = document.querySelectorAll('.cover img[data-src]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        observer.unobserve(entry.target);
+        reveal(entry.target);
+      }
+    }, {rootMargin:'80px 0px'});
+    covers.forEach(image => observer.observe(image));
+  } else covers.forEach(reveal);
   const filters = $('filters');
   filters.hidden = false;
   function filter(label) {

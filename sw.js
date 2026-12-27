@@ -1,8 +1,8 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v14';
+const CACHE = 'word-video-v15';
 const MEDIA = 'word-video-speech-1';
 const shell = ['index.html','app.css','motions.css','lesson.js','audio.js','shelf.js',
-  'pictures.js','voyage.svg','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
+  'pictures.js','elephant.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
 const files = [...new Set([...shell, ...self.offlineFiles, 'icons/icon-192.png',
   'icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'])];
 
@@ -77,7 +77,7 @@ self.addEventListener('fetch', event => {
   }
   const url = new URL(req.url);
   if (url.pathname.endsWith('/')) url.pathname += 'index.html';
-  if (!/\.(html|css|js|woff2|svg|png|json|mp3|bin)$/.test(url.pathname)) return;
+  if (!/\.(html|css|js|woff2|svg|png|webp|json|mp3|bin)$/.test(url.pathname)) return;
   if (req.mode === 'navigate') url.search = '';
   const resource = req.mode === 'navigate' ? new Request(url.href) : req;
   event.respondWith(cached(resource, false, event).catch(async () => {

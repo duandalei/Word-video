@@ -17,6 +17,8 @@ async function run(engine, url) {
     assert.equal(links.length,19);
     await page.click('#filters button:nth-child(2)');
     assert.equal(await page.locator('.book:visible').count(),4);
+    await page.locator('.book:visible img').last().scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>[...document.querySelectorAll('.book:not([hidden]) img')].every(img=>img.naturalWidth));
     await page.click('#filters button');
     assert(!requests.some(x=>x.endsWith('.mp3')));
     await page.click('#start');
@@ -50,7 +52,7 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v14')).keys()) {
+      for (const link of await (await caches.open('word-video-v15')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
@@ -106,6 +108,28 @@ async function run(engine, url) {
       console.log(engine,width,n,'layouts OK');
       assert.equal(n,285);
     }
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.setViewportSize({width:390,height:844});
+    await context.setOffline(true);
+    for (const href of links) {
+      await page.goto(href);
+      await page.evaluate(async ()=>{
+        const art = document.querySelector('#art');
+        for (const chip of document.querySelectorAll('#chips button')) {
+          chip.click();
+          const url=getComputedStyle(art.parentElement).backgroundImage.split('"')[1];
+          if(!url || !(await caches.match(url))) throw Error('Missing setting: '+chip.textContent);
+          await Promise.all([...art.querySelectorAll('img')].map(img=>img.decode()));
+          for(const image of art.querySelectorAll('image')) {
+            if(!(await caches.match(image.getAttribute('href')))) throw Error('Missing prop: '+chip.textContent);
+          }
+          if(!art.querySelector('svg,img')) throw Error('Blank art: '+chip.textContent);
+          if(art.classList.contains('actor') && !art.querySelector('#animal') &&
+             !art.getAnimations({subtree:true}).some(a=>a.id==='action')) throw Error('Missing motion: '+chip.textContent);
+        }
+      });
+    }
+    console.log(engine,'offline artwork and full motion OK');
     assert.deepEqual(errors,[]);
     assert(requests.every(x=>x.startsWith(url)));
   } finally {await browser.close();}

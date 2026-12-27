@@ -9,13 +9,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="app.css">
-<script defer src="pictures.js"></script>
+
 <script defer src="sw-register.js"></script>
 <script defer src="shelf.js"></script>
 </head>
 <body>
 <main class="library">
-  <header><a href="index.html" class="brand"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#3862df" d="M2 8Q12 5 21 13Q31 5 42 8V35Q31 32 21 39Q13 32 2 35Z"/><path fill="#ffb723" d="M6 3Q15 3 21 10V31Q16 24 6 25Z"/><path fill="#81ccff" d="M38 3Q29 3 23 10V31Q28 24 38 25Z"/></svg>Word Video</a>
+  <header><a href="index.html" class="brand"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#008d82" d="M2 8Q12 5 21 13Q31 5 42 8V35Q31 32 21 39Q13 32 2 35Z"/><path fill="#ffb723" d="M6 3Q15 3 21 10V31Q16 24 6 25Z"/><path fill="#81ccff" d="M38 3Q29 3 23 10V31Q28 24 38 25Z"/></svg>Word Video</a>
     <button hidden id="save">离线下载</button></header>
   <div role="status" id="notice"></div>
   <section class="hero">
@@ -28,97 +28,97 @@
     <nav id="filters" aria-label="选择故事分类" hidden><button aria-pressed="true">全部</button><button aria-pressed="false">动物</button><button aria-pressed="false">游戏</button><button aria-pressed="false">生活</button><button aria-pressed="false">出游</button></nav>
     <div class="books">
     <a class="book" href="zoo.html" data-group="动物" title="逛一圈动物园，看动物们做什么。">
-      <span class="cover tone3" data-picture="lion" aria-hidden="true">🦁</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" src="art/zoo.webp"></span>
       <strong>动物园的一天</strong><span lang="en">A Day at the Zoo</span>
       <span class="count">11 个词</span>
     </a>
     <a class="book" href="l2-i-have-a-pet-cat.html" data-group="动物" title="跟着小猫过完软软的一天。">
-      <span class="cover tone1" data-picture="cat" aria-hidden="true">🐈</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" src="art/l2.webp"></span>
       <strong>小猫的一天</strong><span lang="en">L2 I have a pet cat</span>
       <span class="count">13 个词</span>
     </a>
     <a class="book" href="l7-five-little-ducks.html" data-group="动物" title="跟着小鸭子走过山丘，回到池塘。">
-      <span class="cover tone2" data-picture="duck" aria-hidden="true">🐥</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" src="art/l7.webp"></span>
       <strong>五只小鸭子</strong><span lang="en">L7 Five little ducks</span>
       <span class="count">20 个词</span>
     </a>
     <a class="book" href="g2-magic-wand.html" data-group="游戏" title="挥一挥魔法棒，轻敲、戳一戳，把东西变出来。">
-      <span class="cover tone1" data-picture="wand" aria-hidden="true">🪄</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" src="art/g2.webp"></span>
       <strong>魔法棒</strong><span lang="en">G2 Magic wand</span>
       <span class="count">10 个词</span>
     </a>
     <a class="book" href="will-family-day-out-1.html" data-group="出游" title="面包、零食和野餐垫，收拾好出发啦。">
-      <span class="cover tone0" data-picture="basket" aria-hidden="true">🧺</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/w1.webp"></span>
       <strong>威尔一家的出游 1</strong><span lang="en">The Will Family's day out 1</span>
       <span class="count">14 个词</span>
     </a>
     <a class="book" href="will-family-day-out-2.html" data-group="出游" title="去野餐、装篮子，一路上的小插曲。">
-      <span class="cover tone1" data-picture="apple" aria-hidden="true">🌧️</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/w2.webp"></span>
       <strong>威尔一家的出游 2</strong><span lang="en">The Will Family's day out 2</span>
       <span class="count">16 个词</span>
     </a>
     <a class="book" href="will-family-day-out-3.html" data-group="出游" title="到了农场，雨开始落下来，躲进稻草棚。">
-      <span class="cover tone2" data-picture="barn" aria-hidden="true">🚜</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/w3.webp"></span>
       <strong>威尔一家的出游 3</strong><span lang="en">The Will Family's day out 3</span>
       <span class="count">14 个词</span>
     </a>
     <a class="book" href="will-family-day-out-4.html" data-group="出游" title="在溪边找小船，划船顺流而下。">
-      <span class="cover tone3" data-picture="boat" aria-hidden="true">🛶</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/w4.webp"></span>
       <strong>威尔一家的出游 4</strong><span lang="en">The Will Family's day out 4</span>
       <span class="count">17 个词</span>
     </a>
     <a class="book" href="will-family-day-out-5.html" data-group="出游" title="在瓜田边找到小狗，一个大大的拥抱。">
-      <span class="cover tone4" data-picture="dog" aria-hidden="true">🍈</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/w5.webp"></span>
       <strong>威尔一家的出游 5</strong><span lang="en">The Will Family's day out 5</span>
       <span class="count">10 个词</span>
     </a>
     <a class="book" href="g1-take-a-guess.html" data-group="游戏" title="红积木藏在哪只手里？猜猜看。">
-      <span class="cover tone0" data-picture="block" aria-hidden="true">🧱</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/g1.webp"></span>
       <strong>猜一猜</strong><span lang="en">G1 Take a guess</span>
       <span class="count">15 个词</span>
     </a>
     <a class="book" href="g3-tickle-monster.html" data-group="游戏" title="怪兽睡着了！挠挠小脚，看它会不会醒来。">
-      <span class="cover tone2" data-picture="monster" aria-hidden="true">👾</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/g3.webp"></span>
       <strong>挠痒痒怪兽</strong><span lang="en">G3 Tickle monster</span>
       <span class="count">13 个词</span>
     </a>
     <a class="book" href="g4-peek-a-boo.html" data-group="游戏" title="数完数，拉开窗帘，看看谁藏在后面。">
-      <span class="cover tone3" data-picture="hide" aria-hidden="true">🫣</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/g4.webp"></span>
       <strong>捉迷藏</strong><span lang="en">G4 Peek-a-boo</span>
       <span class="count">13 个词</span>
     </a>
     <a class="book" href="l10-my-best-friend.html" data-group="动物" title="和小狗做朋友，把回忆留在照片里。">
-      <span class="cover tone4" data-picture="puppy" aria-hidden="true">🐶</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l10.webp"></span>
       <strong>我的小狗朋友</strong><span lang="en">L10 My best friend</span>
       <span class="count">12 个词</span>
     </a>
     <a class="book" href="l9-you-make-me-smile.html" data-group="生活" title="夸奖、勇敢和善意，都是闪光的时刻。">
-      <span class="cover tone0" data-picture="heart" aria-hidden="true">😊</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l9.webp"></span>
       <strong>你让我微笑</strong><span lang="en">L9 You make me smile</span>
       <span class="count">22 个词</span>
     </a>
     <a class="book" href="l8-im-a-little-farmer.html" data-group="生活" title="喂动物、挤牛奶、摘蔬菜，忙一天。">
-      <span class="cover tone1" data-picture="carrot" aria-hidden="true">🚜</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l8.webp"></span>
       <strong>小农夫的一天</strong><span lang="en">L8 I'm a little farmer</span>
       <span class="count">22 个词</span>
     </a>
     <a class="book" href="l6-row-your-boat.html" data-group="生活" title="乘一艘小船，穿过丛林河流。">
-      <span class="cover tone3" data-picture="river" aria-hidden="true">🚣</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l6.webp"></span>
       <strong>丛林小河</strong><span lang="en">L6 Row your boat</span>
       <span class="count">17 个词</span>
     </a>
     <a class="book" href="l5-go-away-mosquito.html" data-group="生活" title="认识身体、边界和可信任的大人。">
-      <span class="cover tone4" data-picture="bug" aria-hidden="true">🦟</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l5.webp"></span>
       <strong>蚊子包</strong><span lang="en">L5 Go away mosquito</span>
       <span class="count">16 个词</span>
     </a>
     <a class="book" href="l3-rain-rain-go-away.html" data-group="生活" title="从雨天走到晴天，天气会变。">
-      <span class="cover tone0" data-picture="rain" aria-hidden="true">🌈</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l3.webp"></span>
       <strong>晴天雨天</strong><span lang="en">L3 rain rain go away</span>
       <span class="count">17 个词</span>
     </a>
     <a class="book" href="L1%20Let%E2%80%99s%20go%20to%20the%20supermarket.html" data-group="生活" title="一颗苹果种子，长成一棵树。">
-      <span class="cover tone2" data-picture="tree" aria-hidden="true">🌳</span>
+      <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l1.webp"></span>
       <strong>从种子到大树</strong><span lang="en">L1 Let’s go to the supermarket</span>
       <span class="count">13 个词</span>
     </a>

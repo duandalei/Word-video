@@ -72,15 +72,22 @@
   const reader = typeof createReader === 'function' ? createReader(report, finish) :
     {stop(){}, warm(){}, play(){ report('error'); $('status').textContent = '播放器未加载，请刷新页面'; }};
 
-  function animate(item) {
+  let actor;
+  function animate(item, replay=false) {
     art.className = item.group ? 'art group' : 'art';
     companion.className = 'art-sm';
     $('fx').textContent = '';
+    if (actor) {
+      art.className = 'actor';
+      if (replay) actor.play();
+      return;
+    }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     void art.offsetWidth;
     art.classList.add('anim-' + item.anim);
     if (item.anim === 'grow') companion.classList.add('anim-shrink');
-    (item.fx || []).slice(0, 3).forEach((symbol, n) => {
+    const effects = art.querySelector('img') ? ['✦','✧','✦'] : item.fx || [];
+    effects.slice(0, 3).forEach((symbol, n) => {
       const particle = document.createElement('i');
       particle.textContent = symbol;
       particle.style.setProperty('--x', (n - 1) * 90 + 'px');
@@ -90,7 +97,7 @@
   function speak() {
     clearTimeout(timer);
     reader.play(LESSONS[index].word, LESSONS[index + 1]?.word);
-    animate(LESSONS[index]);
+    animate(LESSONS[index], true);
   }
   function centerChip() {
     const current = chips.children[index];
@@ -112,6 +119,7 @@
     $('word').className = item.word.length > 17 ? 'long' : item.word.length > 9 ? 'medium' : '';
     $('ipa').textContent = item.ipa;
     $('cn').textContent = item.cn;
+    actor?.destroy();
     art.textContent = item.art || item.chip;
     if (item.part) art.innerHTML = item.face ? faceSvg(item.part) : bodySvg(item.part, item.back);
     else if (window.drawPicture) window.drawPicture(art, item.word);
@@ -119,6 +127,8 @@
     companion.hidden = !item.small;
     companion.textContent = item.small || '';
     companion.dataset.label = item.smallLabel || '';
+    actor = window.paintScene?.(art,item,index);
+    if (actor) companion.hidden = true;
     if (play) {
       speak();
       save();
@@ -132,8 +142,7 @@
   LESSONS.forEach((item, i) => {
     const button = document.createElement('button');
     const picture = document.createElement('span');
-    picture.textContent = item.chip || item.art;
-    if (window.drawPicture) window.drawPicture(picture,item.word);
+    picture.textContent = i + 1;
     picture.setAttribute('aria-hidden','true');
     button.append(picture, item.word);
     button.lang = 'en';
