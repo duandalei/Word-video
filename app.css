@@ -76,7 +76,9 @@ h2{font-size:25px}
 #word.long{font-size:34px}
 #ipa{font:400 19px/1.45 Arial,sans-serif;color:var(--muted);margin:4px 0 8px;overflow-wrap:anywhere;max-width:100%}
 #cn{font-size:22px}
-#status{font-size:14px;padding:12px 0;color:var(--muted)}
+.sound-line{display:flex;justify-content:center;align-items:center;gap:10px;min-height:44px}
+#status{font-size:14px;color:var(--muted)}
+#switchAudio{flex:none;font-size:13px;color:var(--blue);min-height:44px}
 #status.error{color:var(--ink);font-weight:700}
 .controls{justify-content:center;gap:22px}
 .controls button{height:58px}
@@ -143,14 +145,15 @@ h2{font-size:25px}
   .art{font-size:calc(16vh * var(--scale))}
   #art .figure{height:24vh}
   #card{padding:2px 7px 10px}
-  #status{padding:7px 0}
+  .sound-line,#switchAudio{min-height:34px}
+  #status{font-size:13px}
   #ipa{margin:2px 0}
   .lesson .bar{margin-top:5px}
 }
 @media(max-height:500px) and (min-width:510px){
   .lesson{max-width:1040px;padding-bottom:4px}
   #player{display:grid;grid-template-columns:minmax(0,1fr) 29%;grid-template-rows:auto auto auto auto;column-gap:14px}
-  .track,#card,#status,.controls{grid-column:1}
+  .track,#card,.sound-line,.controls{grid-column:1}
   .lesson .bar{grid-column:2;grid-row:1;margin:0}
   .lesson .bar h2{display:none}
   #all{margin:auto;min-height:44px}
@@ -158,7 +161,8 @@ h2{font-size:25px}
   #chips button{width:100%;min-height:46px;padding:5px 6px;margin-bottom:6px;font-size:16px;overflow-wrap:anywhere}
   .track{grid-row:1;align-self:center;margin:0}
   #card{grid-row:2}
-  #status{grid-row:3;padding:3px 0}
+  .sound-line{grid-row:3}
+  .sound-line,#switchAudio{min-height:27px}
   .controls{grid-row:4;gap:10px}
   #card{display:grid;grid-template-columns:40% 60%;grid-template-rows:1fr auto 1fr;height:auto;min-height:42vh}
   .stage{grid-row:1/4;height:40vh}

@@ -5,14 +5,27 @@ function createReader(report, completed) {
   const pending = new Map();
   const missing = new Set();
   let context, source, media, generation = 0, watchdog;
-  let volume;
-  if (Context && window.fetch && window.AbortController && location.protocol !== 'file:') {
+  let volume, objectURL;
+  const webAvailable = Context && window.fetch && window.AbortController && location.protocol !== 'file:';
+  const mobile = /iPhone|iPad|iPod|Android|HarmonyOS|OpenHarmony|MicroMessenger|HUAWEI/i.test(navigator.userAgent)
+    || (/Mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let native = !webAvailable || mobile;
+  try {
+    const mode = sessionStorage.getItem('wv:audio');
+    if (mode && webAvailable) native = mode === 'media';
+  } catch (_) {}
+  // Avoid opening a second audio session on iOS until Web Audio is requested.
+  function openContext() {
+    if (context && context.state !== 'closed') return true;
+    if (!webAvailable) return false;
     try {
       context = new Context();
       volume = context.createGain();
       volume.connect(context.destination);
-    } catch (_) { context = null; }
+      return true;
+    } catch (_) { context = null; return false; }
   }
+  if (!native && !openContext()) native = true;
 
   function url(word) {
     return 'audio/' + word.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.mp3';
@@ -24,7 +37,7 @@ function createReader(report, completed) {
   const keys = LESSONS.map(item => url(item.word));
   // Some native players only accept HTTP URLs. The worker serves their
   // range requests from this cache even when the device is offline.
-  const nativeCache = !context && window.isSecureContext && navigator.serviceWorker?.controller
+  const nativeCache = native && window.isSecureContext && window.caches && navigator.serviceWorker?.controller
     ? caches.open('word-video-speech-1').catch(() => null) : null;
   const waiting = new Map();
   function storeClip(key, bytes) {
@@ -41,7 +54,7 @@ function createReader(report, completed) {
       info.first.forEach((encoded, i) => {
         storeClip(keys[i], Uint8Array.from(atob(encoded), c => c.charCodeAt(0)));
       });
-      if ((context || nativeCache) && window.fetch && window.AbortController) pack = info;
+      if (location.protocol !== 'file:' && window.fetch && window.AbortController) pack = info;
     } catch (_) { /* Individual MP3s remain available. */ }
     tag.remove();
   }
@@ -143,7 +156,7 @@ function createReader(report, completed) {
   }
 
   function warm(word) {
-    if (context && word && !document.hidden && (!conserve || recordings.has(url(word)))) {
+    if (!native && context && word && !document.hidden && (!conserve || recordings.has(url(word)))) {
       const key = url(word);
       if (download && !recordings.has(key)) return;
       if (missing.has(key)) return;
@@ -166,36 +179,59 @@ function createReader(report, completed) {
     if (media) {
       media.onplaying = media.onerror = media.onended = null;
       media.pause();
+      media.removeAttribute('src');
+      media.load();
     }
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = null;
   }
 
-  async function play(word, next) {
+  async function play(word, next, route = native ? 'media' : 'web', fallback = true) {
     const key = url(word);
     if (!recordings.has(key)) startPack();
     stop(key);
     const id = generation;
     function fail(error) {
       if (id !== generation) return;
+      if (route === 'media' && objectURL && error?.name !== 'NotAllowedError') {
+        return play(word, next, 'direct', fallback);
+      }
+      // A rejected play or a stalled session may need a fresh user gesture.
+      // Never retry completed audio: browsers cannot detect physical silence.
+      if (fallback && webAvailable && (route !== 'web' || error?.name === 'NotAllowedError' ||
+          (error?.name === 'EncodingError' && recordings.has(key)) || error?.name === 'InvalidStateError' || !error)) {
+        return play(word, next, route === 'web' ? 'media' : 'web', false);
+      }
       stop();
       report(error && error.name === 'NotAllowedError' ? 'blocked' : 'error');
     }
     function ended() {
       if (id !== generation) return;
+      if (!fallback) native = route !== 'web';
       stop(next && url(next));
       completed();
     }
     report('loading');
-    watchdog = setTimeout(fail, 16000);
+    watchdog = setTimeout(fail, 10000);
     try {
-      if (!context) {
+      try {
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      } catch (_) { /* Optional in embedded browsers. */ }
+      if (route !== 'web') {
         if (!media) media = new Audio();
-        media.src = key;
-        media.onended = ended;
-        media.onerror = fail;
-        media.onplaying = () => { if (id === generation) report('playing'); };
+        if (route === 'media' && recordings.has(key) && window.URL?.createObjectURL) {
+          try {
+            objectURL = URL.createObjectURL(new Blob([recordings.get(key)], {type:'audio/mpeg'}));
+          } catch (_) { /* Use same-origin MP3 below. */ }
+        }
+        media.onended = () => { if (media.ended) ended(); };
+        media.onerror = () => { if (media.error) fail(media.error); };
+        media.onplaying = () => { if (id === generation && !media.paused) report('playing'); };
+        media.src = objectURL || key;
         await media.play();
         return;
       }
+      if (!openContext()) return fail({name:'InvalidStateError'});
       // Call resume before the first await, while still inside the tap.
       const ready = context.state === 'running' ? undefined : context.resume();
       const data = load(key).catch(error => {
@@ -216,5 +252,9 @@ function createReader(report, completed) {
     } catch (error) { fail(error); }
     finally { if (id === generation || !pending.has(key)) missing.delete(key); }
   }
-  return { play, stop, warm };
+  function switchMode() {
+    native = !native;
+    try { sessionStorage.setItem('wv:audio', native ? 'media' : 'web'); } catch (_) {}
+  }
+  return { play, stop, warm, switchMode: webAvailable ? switchMode : null };
 }

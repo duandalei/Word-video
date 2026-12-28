@@ -8,7 +8,7 @@
       <span class="stage" aria-hidden="true"><span id="art"></span><span id="companion"></span><span id="fx"></span></span>
       <strong id="word" lang="en"></strong><span id="ipa" lang="en"></span><span id="cn"></span>
     </button>
-    <div id="status" role="status"></div>
+    <div class="sound-line"><span id="status" role="status"></span><button id="switchAudio" hidden>没声音？切换</button></div>
     <div class="controls">
       <button id="prev" aria-label="上一个">${icon('M15 5l-7 7 7 7')}</button>
       <button id="play"></button>
@@ -48,6 +48,7 @@
   };
   function report(value) {
     state = value;
+    $('switchAudio').hidden = !reader.switchMode;
     const error = value === 'error' || value === 'blocked';
     if (error) continuous(false);
     $('status').textContent = messages[value] || (navigator.onLine ? '发音加载失败，请点重试' : '已离线，联网后可重试');
@@ -156,6 +157,11 @@
     report('idle');
   }
   $('card').onclick = speak;
+  $('switchAudio').onclick = () => {
+    continuous(false);
+    reader.switchMode();
+    speak();
+  };
   $('play').onclick = () => ['loading','playing','waiting'].includes(state) ? stop() : speak();
   $('prev').onclick = () => show(index - 1, true);
   $('next').onclick = () => show(index + 1, true);
