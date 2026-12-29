@@ -23,7 +23,7 @@ header,.bar{justify-content:space-between}
 header{height:78px}
 .library,.lesson{width:calc(100% - 32px);max-width:1080px;margin:auto;padding-bottom:32px}
 .brand{font:700 30px/1 Baloo,sans-serif;letter-spacing:-.8px}
-.brand svg{width:39px}
+.brand img{height:auto;width:39px}
 #save,.back,#all{color:var(--blue);font-size:15px}
 #save:before{content:"↓";display:inline-block;border-bottom:2px solid;line-height:1;width:17px;margin-right:6px}
 #save:disabled{color:var(--muted)}
@@ -100,7 +100,7 @@ h2{font-size:25px}
 @media(max-width:700px){
   header{height:64px}
   .brand{font-size:25px}
-  .brand svg{width:32px}
+  .brand img{height:auto;width:32px}
   .hero{border-radius:19px;min-height:0;padding:24px 16px;background-size:64% auto;background-position:right -20px bottom}
   .hero h1{font-size:24px}
   .hero p{font-size:14px;max-width:51%;min-height:42px;margin:7px 0 15px}
@@ -340,3 +340,11 @@ h2{font-size:25px}
   @keyframes readingPulse{to{transform:scaleY(.5);box-shadow:-5px 4px var(--blue),5px -4px var(--blue)}}
 }
 @media(max-width:370px){#save{font-size:13px}.brand{font-size:21px;gap:4px}}
+
+.actor :is(.mouse-ear,.mouse-tail,.snout){transform-box:fill-box;transform-origin:center bottom}
+.actor .mouse-tail{transform-origin:right bottom}
+
+.actor .vanish{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.stage[data-word="squirrel"] .wag{transform-origin:80% 90%}
+.stage[data-word="armpit"] .arm:not(.other){transform:rotate(-113deg)}
+.stage[data-word="armpit"] .target{transform:translate(1px,7px)}

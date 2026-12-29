@@ -68,6 +68,7 @@
 | art/、elephant-forest.webp | 首页横幅、课程封面、场景与物件插画。课程按当前词条加载 |
 | elephant-demo.html | 独立样板，保留作效果对照，不计入课程和离线清单 |
 | audio.js、audio/ | 共用播放器与 288 个 MP3，合计 3,285,792 字节 |
+| icons/owl.svg、icons/owl-32.png | 书架猫头鹰标志、简化的标签页图标 |
 | manifest.json、icons/、sw-register.js、sw.js、offline-list.js | 桌面入口、缓存与可选整站下载 |
 
 保留原有 Pages 发布方式。发布前先更新版本，验证完毕后再合并到 main。站点首次访问仍须能连通源站，站内缓存不能修复 DNS、线路或源站访问故障。

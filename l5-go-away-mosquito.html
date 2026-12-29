@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>L5 Go away mosquito · Word Video</title>
-<meta name="theme-color" content="#f5f8ff">
-<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/owl-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="app.css">
@@ -221,8 +221,8 @@ var HIGHLIGHTS = {
     arm:      '<circle class="ring" cx="37" cy="90" r="11"/>',
     hand:     '<circle class="ring" cx="31" cy="117" r="12"/>',
     knee:     '<circle class="ring" cx="53" cy="153" r="11"/>',
-    feet:     '<ellipse class="ring" cx="51" cy="184" rx="15" ry="9"/>',
-    toe:      '<circle class="ring" cx="42" cy="184" r="7"/>',
+    feet:     '<ellipse class="ring" cx="60" cy="184" rx="26" ry="12"/>',
+    toe:      '<circle class="ring" cx="39" cy="183" r="6"/>',
     bottom:   '<rect class="ring" x="44" y="108" width="32" height="27" rx="9"/>',
     between:  '<g id="betweenShield"><path class="shield" d="M60 110 l11 5 v9 c0 8 -11 14 -11 14 s-11 -6 -11 -14 v-9 z"/></g>'
   };
@@ -274,7 +274,7 @@ var HIGHLIGHTS = {
         '<g id="legLeftG">' +
           '<path class="leg" d="M54 128 L52 177"/>' +
           '<g id="footLeftG">' +
-            '<ellipse class="shoe" cx="51" cy="184" rx="12" ry="6"/>' +
+            (part === "toe" ? '<ellipse class="skin" cx="50" cy="184" rx="11" ry="6"/><circle class="skin" cx="39" cy="183" r="4"/><circle class="skin" cx="40" cy="188" r="2.5"/>' : '<ellipse class="shoe" cx="51" cy="184" rx="12" ry="6"/>') +
             (part === "feet" || part === "toe" ? spot : "") +
           '</g>' +
           (part === "knee" ? spot : "") +

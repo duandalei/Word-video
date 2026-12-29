@@ -1,9 +1,9 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v22';
+const CACHE = 'word-video-v23';
 const MEDIA = 'word-video-speech-1';
 const shell = ['index.html','app.css','shelf.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
 const lessons = ['motions.css','lesson.js','audio.js','pictures.js','elephant.js','family.js'];
-const icons = ['icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
+const icons = ['icons/owl-32.png','icons/owl.svg','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 const files = [...new Set([...shell,...lessons,...self.offlineFiles,...icons])];
 const secondClass = [...shell,...icons,'art/hero.webp','art/family.svg','family.js','motions.css',
   'lesson.js','audio.js','class2-finger-family.html'];

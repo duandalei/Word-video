@@ -17,6 +17,7 @@ for (const file of pages) {
   const html = read(file);
   assert(!/(src|href)="https?:/.test(html));
   for (const [,asset] of html.matchAll(/(?:src|href)="([^"]+)"/g)) assert(fs.existsSync(decodeURIComponent(asset)),asset);
+  assert(html.includes('href="icons/owl-32.png"'), file+' favicon');
   if (file === 'index.html') continue;
   const words = vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+';LESSONS');
   const clips = [];

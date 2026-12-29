@@ -92,7 +92,7 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v22')).keys()) {
+      for (const link of await (await caches.open('word-video-v23')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
@@ -165,6 +165,14 @@ async function run(engine, url) {
           const {kind,word,place}=stage.dataset;
           const background=getComputedStyle(stage).backgroundImage;
           if(!kind || word!==document.querySelector('#word').textContent)throw Error('Stale scene: '+chip.textContent);
+          if (word==='mouse' || word==='squeak') {
+            for (const part of ['.sniff','.whiskers','.mouse-tail','.mouse-ear','.snack']) {
+              if (!art.querySelector(part)) throw Error('Missing mouse detail: '+part);
+            }
+          }
+          const cue = {stream:'.current',jungle:'.vine',wet:'.drip',gone:'.vanish',
+            'behind the clothes':'.shirtA','get into':'.board',kangaroo:'.joey','a big hug':'.embrace'}[word];
+          if (cue && !art.querySelector(cue)) throw Error('Missing visual cue: '+word);
           result.push(kind);
           if(kind==='landscape'){
             const url=background.split('"')[1];
