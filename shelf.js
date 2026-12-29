@@ -18,7 +18,11 @@
   }
   const filters = $('filters');
   const classes = $('classes');
+  const save = $('save'), notice = $('notice');
   let books, classId = '1';
+  function labelDownload(){
+    save.textContent = classId === '2' ? '存2班 · 0.4 MB' : '存全部 · 7.5 MB';
+  }
   for (const book of allBooks) {
     const count = book.querySelector('.count');
     count.dataset.total = parseInt(count.textContent);
@@ -27,6 +31,8 @@
     if (!event.target.matches('button')) return;
     classId = event.target.dataset.class;
     try { sessionStorage.setItem('wv:class', classId); } catch (_) {}
+    try { localStorage.setItem('wv:class', classId); } catch (_) {}
+    network();
     refresh();
   };
   function filter(label) {
@@ -46,7 +52,11 @@
     try { sessionStorage.setItem('wv:group', label); } catch (_) {}
   };
   function refresh() {
-    try { classId = sessionStorage.getItem('wv:class') === '2' ? '2' : '1'; } catch (_) {}
+    try {
+      const saved = sessionStorage.getItem('wv:class') || localStorage.getItem('wv:class');
+      if (saved) classId = saved === '2' ? '2' : '1';
+    } catch (_) {}
+    if (!save.disabled) labelDownload();
     for (const button of classes.children) button.setAttribute('aria-pressed', button.dataset.class === classId);
     books = allBooks.filter(book => (book.dataset.class || '1') === classId);
     const total = books.reduce((sum, book) => sum + Number(book.querySelector('.count').dataset.total), 0);
@@ -77,7 +87,6 @@
   refresh();
   window.addEventListener('pageshow', refresh);
 
-  const save = $('save'), notice = $('notice');
   function network() {
     if (!save.disabled) notice.textContent = navigator.onLine ? '' : '已离线，可打开已保存的课程。';
   }
@@ -87,15 +96,18 @@
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   navigator.serviceWorker.ready.then(reg => {
     save.hidden = false;
-    save.textContent = '离线下载 · 约 7.5 MB';
+    labelDownload();
     save.onclick = () => {
+      const selected = classId;
+      const scope = selected === '2' ? '2班课程' : '全部故事';
       const channel = new MessageChannel();
       save.disabled = true;
-      notice.textContent = '正在保存全部故事，请保持页面打开。';
+      notice.textContent = '正在保存' + scope + '，请保持页面打开。';
       let timeout;
       function finish(message) {
         clearTimeout(timeout);
         save.disabled = false;
+        if (classId !== selected) labelDownload();
         notice.textContent = message;
         channel.port1.close();
       }
@@ -109,9 +121,9 @@
         save.textContent = '保存中 ' + Math.floor(data.done * 100 / data.total) + '%';
         if (data.done !== data.total) return;
         save.textContent = data.failed ? '继续下载' : '检查离线包';
-        finish(data.failed ? data.failed + ' 个文件未保存，请联网后继续下载。' : '已保存全部故事和发音，可离线学习。');
+        finish(data.failed ? data.failed + ' 个文件未保存，请联网后继续下载。' : '已保存' + scope + '和发音，可离线学习。');
       };
-      reg.active.postMessage('download', [channel.port2]);
+      reg.active.postMessage(selected === '2' ? 'download-class2' : 'download', [channel.port2]);
     };
   });
 })();

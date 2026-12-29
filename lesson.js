@@ -19,6 +19,7 @@
   const key = 'wv:' + location.pathname.split('/').pop();
   const classId = document.body.dataset.class || '1';
   try { sessionStorage.setItem('wv:class', classId); } catch (_) {}
+  try { localStorage.setItem('wv:class', classId); } catch (_) {}
   const chips = $('chips'), art = $('art'), companion = $('companion');
   const learned = new Set();
   let index = 0, auto = false, timer, state;
@@ -110,8 +111,14 @@
   }
   function centerChip() {
     const current = chips.children[index];
-    chips.scrollLeft = current.offsetLeft - (chips.clientWidth - current.offsetWidth) / 2;
-    chips.scrollTop = current.offsetTop - (chips.clientHeight - current.offsetHeight) / 2;
+    const left = current.offsetLeft - (chips.clientWidth - current.offsetWidth) / 2;
+    const top = current.offsetTop - (chips.clientHeight - current.offsetHeight) / 2;
+    if (chips.scrollTo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      chips.scrollTo({left,top,behavior:'smooth'});
+    } else {
+      chips.scrollLeft = left;
+      chips.scrollTop = top;
+    }
   }
   function show(i, play) {
     index = (i + LESSONS.length) % LESSONS.length;

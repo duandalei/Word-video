@@ -1,20 +1,44 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v20';
+const CACHE = 'word-video-v21';
 const MEDIA = 'word-video-speech-1';
-const shell = ['index.html','app.css','motions.css','lesson.js','audio.js','shelf.js',
-  'pictures.js','elephant.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
-const files = [...new Set([...shell, 'family.js', ...self.offlineFiles, 'icons/icon-192.png',
-  'icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'])];
+const shell = ['index.html','app.css','shelf.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
+const lessons = ['motions.css','lesson.js','audio.js','pictures.js','elephant.js','family.js'];
+const icons = ['icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
+const files = [...new Set([...shell,...lessons,...self.offlineFiles,...icons])];
+const secondClass = [...shell,...icons,'art/hero.webp','art/family.svg','family.js','motions.css',
+  'lesson.js','audio.js','class2-finger-family.html'];
+const oldVersion = name => /^word-video-v\d+$/.test(name) && name !== CACHE;
+
+async function reuseLessons(old, cache) {
+  const ids = new Map(self.offlineFiles.map((path,i) => [new URL(path,self.registration.scope).href,self.revisions[i]]));
+  for (const request of await old.keys()) {
+    const expected = ids.get(request.url);
+    if (!expected || request.url.endsWith('/index.html')) continue;
+    try {
+      const response = await old.match(request);
+      if (response?.status !== 200) continue;
+      const digest = await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+      const id = btoa(String.fromCharCode(...new Uint8Array(digest))).slice(0,16);
+      if (id === expected) await cache.put(request,response);
+    } catch (_) { /* Missing or evicted assets can be loaded on demand. */ }
+  }
+}
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache =>
-    cache.addAll(shell.map(path => new Request(path,{cache:'reload'})))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const previous = (await caches.keys()).filter(oldVersion);
+    // On first visit the browser has already fetched the shelf. Reuse its HTTP cache.
+    const initial = previous.length ? [...shell,...lessons,...icons] : shell;
+    await cache.addAll(initial.map(path => new Request(path,{cache:previous.length?'no-cache':'default'})));
+    for (const name of previous) await reuseLessons(await caches.open(name),cache);
+  })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) {
-      if (/^word-video-v\d+$/.test(name) && name !== CACHE) {
+      if (oldVersion(name)) {
         const old = await caches.open(name);
         const audio = await caches.open(MEDIA);
         // Carry previously downloaded recordings into the new on-demand cache.
@@ -30,7 +54,11 @@ self.addEventListener('activate', event => {
     for (const client of await self.clients.matchAll()) {
       const path = new URL(client.url).pathname;
       if (path.endsWith('.html') && !path.endsWith('/index.html')) {
-        await cached(new Request(client.url)).catch(() => {});
+        const url = new URL(client.url);
+        url.search = '';
+        const scripts = ['lesson.js','audio.js','motions.css',path.endsWith('/class2-finger-family.html')?'family.js':'pictures.js'];
+        if (path.endsWith('/zoo.html')) scripts.push('elephant.js');
+        await Promise.all([url.href,...scripts].map(file => cached(new Request(file)).catch(() => {})));
       }
     }
   })());
@@ -88,18 +116,19 @@ self.addEventListener('fetch', event => {
 });
 
 self.addEventListener('message', event => {
-  if (event.data !== 'download' || !event.ports[0]) return;
+  if (!['download','download-class2'].includes(event.data) || !event.ports[0]) return;
+  const selection = event.data === 'download-class2' ? secondClass : files;
   const port = event.ports[0];
   let cursor = 0, done = 0, failed = 0;
   async function worker() {
-    while (cursor < files.length) {
-      const file = files[cursor++];
+    while (cursor < selection.length) {
+      const file = selection[cursor++];
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
       try { await cached(new Request(file, {signal:controller.signal}), true); }
       catch (_) { failed++; }
       finally { clearTimeout(timeout); }
-      port.postMessage({done:++done, total:files.length, failed});
+      port.postMessage({done:++done, total:selection.length, failed});
     }
   }
   event.waitUntil(Promise.all([worker(),worker(),worker()]));

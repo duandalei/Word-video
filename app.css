@@ -328,3 +328,15 @@ h2{font-size:25px}
 @media(max-height:500px) and (min-width:510px){
   #chips .heard::after{content:"✓";color:var(--blue)}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  #fill{transition:width .28s ease-out}
+  #card{transition:box-shadow .16s ease}
+  #card.playing + .sound-line #status::before{
+    content:"";display:inline-block;width:3px;height:12px;margin-right:11px;
+    border-radius:3px;background:var(--blue);box-shadow:-5px 0 var(--blue),5px 0 var(--blue);
+    animation:readingPulse .5s ease-in-out alternate infinite
+  }
+  @keyframes readingPulse{to{transform:scaleY(.5);box-shadow:-5px 4px var(--blue),5px -4px var(--blue)}}
+}
+@media(max-width:370px){#save{font-size:13px}.brand{font-size:21px;gap:4px}}
