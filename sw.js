@@ -1,5 +1,5 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v17';
+const CACHE = 'word-video-v18';
 const MEDIA = 'word-video-speech-1';
 const shell = ['index.html','app.css','motions.css','lesson.js','audio.js','shelf.js',
   'pictures.js','elephant.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];

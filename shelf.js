@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const books = [...document.querySelectorAll('.book')];
+  const allBooks = [...document.querySelectorAll('.book')];
   // Keep distant covers off the network even on browsers with a large lazy-load margin.
   const reveal = image => {
     image.src = image.dataset.src;
@@ -17,10 +17,21 @@
     covers.forEach(image => observer.observe(image));
   } else covers.forEach(reveal);
   const filters = $('filters');
-  filters.hidden = false;
+  const classes = $('classes');
+  let books, classId = '1';
+  for (const book of allBooks) {
+    const count = book.querySelector('.count');
+    count.dataset.total = parseInt(count.textContent);
+  }
+  classes.onclick = event => {
+    if (!event.target.matches('button')) return;
+    classId = event.target.dataset.class;
+    try { sessionStorage.setItem('wv:class', classId); } catch (_) {}
+    refresh();
+  };
   function filter(label) {
     for (const button of filters.children) button.setAttribute('aria-pressed', button.textContent === label);
-    books.forEach(book => { book.hidden = label !== '全部' && book.dataset.group !== label; });
+    allBooks.forEach(book => { book.hidden = !books.includes(book) || (label !== '全部' && book.dataset.group !== label); });
   }
   filters.onclick = event => {
     if (!event.target.matches('button')) return;
@@ -29,18 +40,27 @@
     try { sessionStorage.setItem('wv:group', label); } catch (_) {}
   };
   function refresh() {
+    try { classId = sessionStorage.getItem('wv:class') === '2' ? '2' : '1'; } catch (_) {}
+    for (const button of classes.children) button.setAttribute('aria-pressed', button.dataset.class === classId);
+    books = allBooks.filter(book => (book.dataset.class || '1') === classId);
+    const total = books.reduce((sum, book) => sum + Number(book.querySelector('.count').dataset.total), 0);
+    $('summary').textContent = books.length + ' 个故事 · ' + total + ' 个词条';
+    $('intro').textContent = '点点图片，听听美式发音';
+    $('start').href = books[0].href;
+    $('start').textContent = '开始学习';
+    filters.hidden = books.length === 1;
+    filter('全部');
     try {
       const group = sessionStorage.getItem('wv:group');
-      if (books.some(b => b.dataset.group === group)) filter(group);
+      if (!filters.hidden && books.some(b => b.dataset.group === group)) filter(group);
       for (const book of books) {
         const key = 'wv:' + book.getAttribute('href');
         const saved = JSON.parse(localStorage.getItem(key));
         if (!Array.isArray(saved?.heard)) continue;
         const count = book.querySelector('.count');
-        const total = count.dataset.total || parseInt(count.textContent);
-        count.dataset.total = total;
+        const total = count.dataset.total;
         count.textContent = saved.heard.length === Number(total) ? '✓ 全部听完' : '已听 ' + saved.heard.length + ' / ' + total;
-        if (localStorage.getItem('wv:last') === key) {
+        if (localStorage.getItem(classId === '1' ? 'wv:last' : 'wv:last:2') === key) {
           $('intro').textContent = book.querySelector('strong').textContent + ' · ' + saved.word;
           $('start').href = book.href;
           $('start').textContent = '继续学习';
@@ -61,7 +81,7 @@
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   navigator.serviceWorker.ready.then(reg => {
     save.hidden = false;
-    save.textContent = '离线下载 · 3.5 MB';
+    save.textContent = '离线下载 · 3.6 MB';
     save.onclick = () => {
       const channel = new MessageChannel();
       save.disabled = true;

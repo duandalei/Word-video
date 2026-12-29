@@ -17,6 +17,8 @@
     <div class="bar"><h2>本课单词</h2><button id="all" aria-pressed="false"></button></div>
     <nav id="chips" aria-label="选择单词"></nav>`;
   const key = 'wv:' + location.pathname.split('/').pop();
+  const classId = document.body.dataset.class || '1';
+  try { sessionStorage.setItem('wv:class', classId); } catch (_) {}
   const chips = $('chips'), art = $('art'), companion = $('companion');
   const learned = new Set();
   let index = 0, auto = false, timer, state;
@@ -30,7 +32,7 @@
   function save() {
     try {
       localStorage.setItem(key, JSON.stringify({word:LESSONS[index].word, heard:[...learned]}));
-      localStorage.setItem('wv:last', key);
+      localStorage.setItem(classId === '1' ? 'wv:last' : 'wv:last:2', key);
     } catch (_) {}
   }
 

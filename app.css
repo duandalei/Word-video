@@ -311,3 +311,7 @@ h2{font-size:25px}
 @media(max-height:500px) and (min-width:510px){
   .stage{height:100%;min-height:40svh}
 }
+
+#classes{display:flex;gap:4px;padding:4px;background:var(--wash);border-radius:28px;margin:0 auto 16px;max-width:400px}
+#classes button{flex:1;border-radius:24px;color:var(--muted)}
+#classes [aria-pressed=true]{background:var(--blue);color:var(--bg)}

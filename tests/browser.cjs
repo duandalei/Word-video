@@ -14,7 +14,17 @@ async function run(engine, url) {
     page.on('request',req=>requests.push(req.url()));
     await page.goto(url);
     const links = await page.locator('.book').evaluateAll(a=>a.map(x=>x.href));
-    assert.equal(links.length,19);
+    assert.equal(links.length,20);
+    assert.equal(await page.locator('.book:visible').count(),19);
+    await page.click('#classes button:last-child');
+    assert.equal(await page.locator('.book:visible').count(),1);
+    await page.click('#start');
+    assert.equal(await page.innerText('#word'),'daddy');
+    await page.tap('#next');
+    await page.click('.back');
+    assert.match(await page.innerText('#intro'),/mommy/);
+    await page.click('#classes button:first-child');
+    assert.equal(await page.innerText('#start'),'开始学习');
     await page.click('#filters button:nth-child(2)');
     assert.equal(await page.locator('.book:visible').count(),4);
     await page.locator('.book:visible img').last().scrollIntoViewIfNeeded();
@@ -52,7 +62,7 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v17')).keys()) {
+      for (const link of await (await caches.open('word-video-v18')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
@@ -80,7 +90,7 @@ async function run(engine, url) {
       return [measurements.length,...[0,1,2,3].map(i=>[Math.min(...measurements.map(m=>m[i])),Math.max(...measurements.map(m=>m[i]))])];
     });
     console.log(engine,'audio count, duration, peak, RMS dB, onset',stats);
-    assert.equal(stats[0],278);
+    assert.equal(stats[0],288);
     for (const [width,height] of [[320,568],[375,667],[390,844],[568,320],[844,390],[1280,800]]) {
       await page.emulateMedia({colorScheme:width===320 ? 'dark' : 'light'});
       await page.setViewportSize({width,height});
@@ -106,7 +116,7 @@ async function run(engine, url) {
         });
       }
       console.log(engine,width,n,'layouts OK');
-      assert.equal(n,285);
+      assert.equal(n,295);
     }
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.setViewportSize({width:390,height:844});
@@ -145,7 +155,7 @@ async function run(engine, url) {
       });
       for(const kind of kinds)totals[kind]=(totals[kind]||0)+1;
     }
-    assert.equal(Object.values(totals).reduce((a,b)=>a+b),285);
+    assert.equal(Object.values(totals).reduce((a,b)=>a+b),295);
     console.log(engine,'offline artwork and full motion OK',totals);
     assert.deepEqual(errors,[]);
     assert(requests.every(x=>x.startsWith(url)));

@@ -18,13 +18,14 @@
   <header><a href="index.html" class="brand"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#008d82" d="M2 8Q12 5 21 13Q31 5 42 8V35Q31 32 21 39Q13 32 2 35Z"/><path fill="#ffb723" d="M6 3Q15 3 21 10V31Q16 24 6 25Z"/><path fill="#81ccff" d="M38 3Q29 3 23 10V31Q28 24 38 25Z"/></svg>Word Video</a>
     <button hidden id="save">离线下载</button></header>
   <div role="status" id="notice"></div>
+  <nav id="classes" aria-label="选择班级"><button data-class="1" aria-pressed="true">英语启蒙1班</button><button data-class="2" aria-pressed="false">英语启蒙2班</button></nav>
   <section class="hero">
     <h1>跟着故事学单词</h1>
     <p id="intro">点点图片，听听美式发音</p>
     <a id="start" href="zoo.html">开始学习</a>
   </section>
   <section id="shelf">
-    <div class="bar"><h2>故事书架</h2><span>19 个故事 · 285 个词条</span></div>
+    <div class="bar"><h2>故事书架</h2><span id="summary">19 个故事 · 285 个词条</span></div>
     <nav id="filters" aria-label="选择故事分类" hidden><button aria-pressed="true">全部</button><button aria-pressed="false">动物</button><button aria-pressed="false">游戏</button><button aria-pressed="false">生活</button><button aria-pressed="false">出游</button></nav>
     <div class="books">
     <a class="book" href="zoo.html" data-group="动物" title="逛一圈动物园，看动物们做什么。">
@@ -121,6 +122,11 @@
       <span class="cover"><img loading="lazy" decoding="async" alt="" data-src="art/l1.webp"></span>
       <strong>从种子到大树</strong><span lang="en">L1 Let’s go to the supermarket</span>
       <span class="count">13 个词</span>
+    </a>
+    <a class="book" href="class2-finger-family.html" data-class="2" data-group="生活" hidden>
+      <span class="cover"><img alt="" data-src="art/family.svg"></span>
+      <strong>手指家庭 · 第一课时</strong><span lang="en">Finger Family</span>
+      <span class="count">10 个词</span>
     </a>
     </div>
   </section>
