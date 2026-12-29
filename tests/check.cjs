@@ -36,9 +36,15 @@ for (const file of pages) {
   // Finger Family must also work in file viewers that block standalone MP3s.
   const inline = file === 'class2-finger-family.html' ? clips.length : 2;
   const bytes = Buffer.concat(clips.slice(inline));
-  const info = {pack:bytes.length ? pack : null,first:clips.slice(0,inline).map(b=>b.toString('base64')),sizes:clips.slice(inline).map(b=>b.length)};
-  const tag = '<script type="application/json" id="recordings">'+JSON.stringify(info)+'</script>';
-  const clean = html.replace(/<script type="application\/json" id="recordings">.*?<\/script>\r?\n/,'');
+  const info = {pack:bytes.length ? pack : null,first:clips.slice(0,2).map(b=>b.toString('base64')),sizes:clips.slice(inline).map(b=>b.length)};
+  let tag = '<script type="application/json" id="recordings">'+JSON.stringify(info)+'</script>';
+  // Let the parser start the player before the remaining embedded recordings arrive.
+  if (inline > 2) {
+    const rest = clips.slice(2).map(b=>b.toString('base64'));
+    tag += '\n<script src="audio.js"></script>\n<script src="lesson.js"></script>\n';
+    tag += '<script type="application/json" id="remaining-recordings">'+JSON.stringify(rest)+'</script>';
+  }
+  const clean = html.replace(/<script type="application\/json" id="recordings">.*?<\/script>(?:\r?\n<script src="audio\.js"><\/script>\r?\n<script src="lesson\.js"><\/script>\r?\n<script type="application\/json" id="remaining-recordings">.*?<\/script>)?\r?\n/,'');
   const updated = clean.replace('</body>',tag+'\n</body>');
   if (bytes.length) packs.push(pack);
   if (write) {

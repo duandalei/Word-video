@@ -120,6 +120,27 @@
       chips.scrollTop = top;
     }
   }
+  function draw(item) {
+    actor?.destroy();
+    art.textContent = item.art || item.chip;
+    if (item.part) art.innerHTML = item.face ? faceSvg(item.part) : bodySvg(item.part, item.back);
+    else if (window.drawPicture) window.drawPicture(art, item.word);
+    art.style.setProperty('--scale', item.scale || 1);
+    companion.hidden = !item.small;
+    companion.textContent = item.small || '';
+    companion.dataset.label = item.smallLabel || '';
+    actor = window.paintScene?.(art,item,index);
+    if (actor) companion.hidden = true;
+  }
+  // An illustration may arrive after the first tap. Only repaint the current word.
+  for (const script of document.querySelectorAll('script[async][src="pictures.js"],script[async][src="family.js"],script[async][src="elephant.js"]')) {
+    script.addEventListener('load', () => {
+      if (!window.paintScene || (script.getAttribute('src') === 'elephant.js' && index !== 1 && index !== 2)) return;
+      const item = LESSONS[index];
+      draw(item);
+      animate(item, state === 'playing');
+    }, {once:true});
+  }
   function show(i, play) {
     index = (i + LESSONS.length) % LESSONS.length;
     const item = LESSONS[index];
@@ -135,16 +156,7 @@
     $('word').className = item.word.length > 17 ? 'long' : item.word.length > 9 ? 'medium' : '';
     $('ipa').textContent = item.ipa;
     $('cn').textContent = item.cn;
-    actor?.destroy();
-    art.textContent = item.art || item.chip;
-    if (item.part) art.innerHTML = item.face ? faceSvg(item.part) : bodySvg(item.part, item.back);
-    else if (window.drawPicture) window.drawPicture(art, item.word);
-    art.style.setProperty('--scale', item.scale || 1);
-    companion.hidden = !item.small;
-    companion.textContent = item.small || '';
-    companion.dataset.label = item.smallLabel || '';
-    actor = window.paintScene?.(art,item,index);
-    if (actor) companion.hidden = true;
+    draw(item);
     if (play) {
       speak();
       save();

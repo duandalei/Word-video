@@ -113,7 +113,7 @@
       }
       function guard() {
         clearTimeout(timeout);
-        timeout = setTimeout(() => finish('下载中断，请重试。已保存的内容会保留。'), 30000);
+        timeout = setTimeout(() => finish('下载中断，请重试。已保存的内容会保留。'), 35000);
       }
       guard();
       channel.port1.onmessage = ({data}) => {

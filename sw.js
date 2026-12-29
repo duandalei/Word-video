@@ -1,5 +1,5 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v21';
+const CACHE = 'word-video-v22';
 const MEDIA = 'word-video-speech-1';
 const shell = ['index.html','app.css','shelf.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
 const lessons = ['motions.css','lesson.js','audio.js','pictures.js','elephant.js','family.js'];
@@ -20,6 +20,10 @@ async function reuseLessons(old, cache) {
       const digest = await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
       const id = btoa(String.fromCharCode(...new Uint8Array(digest))).slice(0,16);
       if (id === expected) await cache.put(request,response);
+      else if (request.url.endsWith('.html')) {
+        // Keep previously saved lessons available after a page-only update.
+        await cached(new Request(request,{cache:'no-cache'}),true);
+      }
     } catch (_) { /* Missing or evicted assets can be loaded on demand. */ }
   }
 }
@@ -30,7 +34,7 @@ self.addEventListener('install', event => {
     const previous = (await caches.keys()).filter(oldVersion);
     // On first visit the browser has already fetched the shelf. Reuse its HTTP cache.
     const initial = previous.length ? [...shell,...lessons,...icons] : shell;
-    await cache.addAll(initial.map(path => new Request(path,{cache:previous.length?'no-cache':'default'})));
+    await Promise.all(initial.map(path => cached(new Request(path,{cache:previous.length?'no-cache':'default'}),true)));
     for (const name of previous) await reuseLessons(await caches.open(name),cache);
   })());
 });
@@ -64,18 +68,54 @@ self.addEventListener('activate', event => {
   })());
 });
 
+const transient = new Set([408,500,502,503,504]);
+const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+
+// Retry only a failed read. Never race healthy requests or replay an audio gesture.
+async function fetchResource(request, destination) {
+  if (!destination && !/\.(html|css|js)$/.test(request.url)) return fetch(request);
+  for (let attempt=0; attempt<2; attempt++) {
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    if (request.signal.aborted) abort();
+    request.signal.addEventListener('abort',abort,{once:true});
+    // Background downloads need the whole file. For streaming pages, stop the
+    // timer as soon as headers arrive so slow but healthy transfers can finish.
+    const timeout = setTimeout(abort,destination || attempt ? 15000 : 9000);
+    let retryable = true;
+    try {
+      const response = await fetch(request,{signal:controller.signal,cache:attempt?'no-cache':request.cache});
+      const htmlError = response.status === 200 && !request.url.endsWith('.html') &&
+        /text\/html/i.test(response.headers.get('content-type'));
+      if (transient.has(response.status) || htmlError || (destination && response.status !== 200)) {
+        retryable = !response.headers.has('retry-after') && (transient.has(response.status) || htmlError);
+        response.body?.cancel().catch(()=>{});
+        throw Error('Unexpected response: '+response.status);
+      }
+      if (destination) await destination.put(request,response);
+      return response;
+    } catch (error) {
+      if (attempt || !retryable || request.signal.aborted || !self.navigator.onLine || error.name === 'QuotaExceededError') throw error;
+    } finally {
+      clearTimeout(timeout);
+      request.signal.removeEventListener('abort',abort);
+    }
+    await pause(350);
+  }
+}
+
 async function cached(request, strict = false, event) {
   const speech = new URL(request.url).pathname.endsWith('.mp3');
   const cache = await caches.open(speech ? MEDIA : CACHE);
   const hit = !(speech && request.cache === 'reload') && await cache.match(request);
   if (hit) return hit;
-  const response = await fetch(request);
-  if (response.status === 200 && (!speech || !/text\/html/.test(response.headers.get('content-type')))) {
-    const writing = cache.put(request, response.clone());
-    if (event) event.waitUntil(writing.catch(() => {}));
-    else if (strict) await writing;
-    else await writing.catch(() => {});
-  } else if (strict) throw Error('Incomplete download');
+  if (strict) return fetchResource(request,cache);
+  const response = await fetchResource(request);
+  if (response.status === 200 && (request.url.endsWith('.html') || !/text\/html/i.test(response.headers.get('content-type')))) {
+    const writing = cache.put(request, response.clone()).catch(() => {});
+    if (event) event.waitUntil(writing);
+    else await writing;
+  }
   return response;
 }
 
@@ -110,7 +150,7 @@ self.addEventListener('fetch', event => {
   const resource = req.mode === 'navigate' ? new Request(url.href) : req;
   event.respondWith(cached(resource, false, event).catch(async () => {
     if (req.mode !== 'navigate') return Response.error();
-    return new Response('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>这节课还没离线保存。请联网后刷新。</p><a href="index.html">回到故事书架</a>',
+    return new Response('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>暂时无法打开这节课，请检查网络连接。</p><p><a href="">重新加载</a>　<a href="index.html">回到故事书架</a></p>',
       {status:503, headers:{'Content-Type':'text/html; charset=utf-8'}});
   }));
 });
@@ -123,11 +163,8 @@ self.addEventListener('message', event => {
   async function worker() {
     while (cursor < selection.length) {
       const file = selection[cursor++];
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
-      try { await cached(new Request(file, {signal:controller.signal}), true); }
+      try { await cached(new Request(file),true); }
       catch (_) { failed++; }
-      finally { clearTimeout(timeout); }
       port.postMessage({done:++done, total:selection.length, failed});
     }
   }

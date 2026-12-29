@@ -46,14 +46,31 @@ function createReader(report, completed) {
     if (nativeCache) nativeCache.then(cache => cache?.put(key,
       new Response(bytes, {headers:{'Content-Type':'audio/mpeg'}}))).catch(() => {});
   }
+  function embedded(clips, offset) {
+    clips.forEach((encoded, i) => {
+      storeClip(keys[offset + i], Uint8Array.from(atob(encoded), c => c.charCodeAt(0)));
+    });
+  }
+  let receivingClips = false;
+  function finishEmbedded(){
+    receivingClips = false;
+    const more = document.getElementById('remaining-recordings');
+    if (!more) return;
+    try { embedded(JSON.parse(more.textContent), 2); }
+    catch (_) { /* A truncated page can still use individual MP3s. */ }
+    more.remove();
+  }
   let pack, download;
   const tag = document.getElementById('recordings');
   if (tag) {
     try {
       const info = JSON.parse(tag.textContent);
-      info.first.forEach((encoded, i) => {
-        storeClip(keys[i], Uint8Array.from(atob(encoded), c => c.charCodeAt(0)));
-      });
+      embedded(info.first, 0);
+      if (!info.pack) {
+        receivingClips = document.readyState === 'loading';
+        if (receivingClips) document.addEventListener('DOMContentLoaded', finishEmbedded, {once:true});
+        else finishEmbedded();
+      }
       if (info.pack && location.protocol !== 'file:' && window.fetch && window.AbortController) pack = info;
     } catch (_) { /* Individual MP3s remain available. */ }
     tag.remove();
@@ -158,7 +175,7 @@ function createReader(report, completed) {
   function warm(word) {
     if (!native && context && word && !document.hidden && (!conserve || recordings.has(url(word)))) {
       const key = url(word);
-      if (download && !recordings.has(key)) return;
+      if ((download || receivingClips) && !recordings.has(key)) return;
       if (missing.has(key)) return;
       load(key).catch(error => {
         if (error.message === 'HTTP 404' && !pending.has(key)) missing.add(key);

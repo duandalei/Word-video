@@ -92,14 +92,16 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v21')).keys()) {
+      for (const link of await (await caches.open('word-video-v22')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
         const words = [...html.matchAll(/\bword:\s*"([^"]+)"/g)].map(m=>m[1]);
         const pack = info.pack ? await (await fetch(info.pack)).arrayBuffer() : null;
         let offset = 0;
-        info.first.forEach((s,i)=>files.set(words[i],Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer));
+        const tail = html.match(/id="remaining-recordings">(.*?)<\/script>/);
+        const inline = info.first.concat(tail ? JSON.parse(tail[1]) : []);
+        inline.forEach((s,i)=>files.set(words[i],Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer));
         info.sizes.forEach((size,i)=>{
           files.set(words[i+info.first.length],pack.slice(offset,offset+size));
           offset+=size;
