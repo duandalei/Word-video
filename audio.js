@@ -54,7 +54,7 @@ function createReader(report, completed) {
       info.first.forEach((encoded, i) => {
         storeClip(keys[i], Uint8Array.from(atob(encoded), c => c.charCodeAt(0)));
       });
-      if (location.protocol !== 'file:' && window.fetch && window.AbortController) pack = info;
+      if (info.pack && location.protocol !== 'file:' && window.fetch && window.AbortController) pack = info;
     } catch (_) { /* Individual MP3s remain available. */ }
     tag.remove();
   }
@@ -73,7 +73,7 @@ function createReader(report, completed) {
         available += chunk.length;
         while (index < pack.sizes.length && offset + pack.sizes[index] <= available) {
           const end = offset + pack.sizes[index];
-          storeClip(keys[index + 2], bytes.subarray(offset, end));
+          storeClip(keys[index + pack.first.length], bytes.subarray(offset, end));
           offset = end;
           index++;
         }

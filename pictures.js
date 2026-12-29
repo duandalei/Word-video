@@ -470,14 +470,6 @@
     const place=backdrop(root,item,type);
     if(lesson==='zoo'&&(i===1||i===2)&&window.mountElephant)return window.mountElephant(root,i===2);
     const prop=type ? -1 : variants[w]??props.indexOf(w);
-    if(item.illustration){
-      const image = new Image();
-      image.alt = '';
-      image.onerror = () => image.replaceWith(item.art);
-      image.src = item.illustration;
-      root.replaceChildren(image);
-      return;
-    }
     if(prop>=0){
       root.innerHTML='<img alt="" src="art/item'+prop+'.webp">';
       root.firstChild.onerror=()=>{ if(root.firstChild?.tagName==='IMG' && root.firstChild.getAttribute('src')==='art/item'+prop+'.webp')root.textContent=item.art; };

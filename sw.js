@@ -1,9 +1,9 @@
 importScripts('offline-list.js');
-const CACHE = 'word-video-v18';
+const CACHE = 'word-video-v20';
 const MEDIA = 'word-video-speech-1';
 const shell = ['index.html','app.css','motions.css','lesson.js','audio.js','shelf.js',
   'pictures.js','elephant.js','fonts/baloo2-latin.woff2','sw-register.js','manifest.json'];
-const files = [...new Set([...shell, ...self.offlineFiles, 'icons/icon-192.png',
+const files = [...new Set([...shell, 'family.js', ...self.offlineFiles, 'icons/icon-192.png',
   'icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'])];
 
 self.addEventListener('install', event => {

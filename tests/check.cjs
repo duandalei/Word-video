@@ -32,17 +32,19 @@ for (const file of pages) {
     clips.push(fs.readFileSync(path));
   }
   const pack = 'audio/'+file.replace(/\.html$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.bin';
-  const bytes = Buffer.concat(clips.slice(2));
-  const info = {pack,first:clips.slice(0,2).map(b=>b.toString('base64')),sizes:clips.slice(2).map(b=>b.length)};
+  // Finger Family must also work in file viewers that block standalone MP3s.
+  const inline = file === 'class2-finger-family.html' ? clips.length : 2;
+  const bytes = Buffer.concat(clips.slice(inline));
+  const info = {pack:bytes.length ? pack : null,first:clips.slice(0,inline).map(b=>b.toString('base64')),sizes:clips.slice(inline).map(b=>b.length)};
   const tag = '<script type="application/json" id="recordings">'+JSON.stringify(info)+'</script>';
   const clean = html.replace(/<script type="application\/json" id="recordings">.*?<\/script>\r?\n/,'');
   const updated = clean.replace('</body>',tag+'\n</body>');
-  packs.push(pack);
+  if (bytes.length) packs.push(pack);
   if (write) {
-    fs.writeFileSync(pack,bytes);
+    if (bytes.length) fs.writeFileSync(pack,bytes);
     fs.writeFileSync(file,updated);
   } else {
-    assert(fs.readFileSync(pack).equals(bytes),pack);
+    if (bytes.length) assert(fs.readFileSync(pack).equals(bytes),pack);
     assert(html.replace(/\r/g,'')===updated.replace(/\r/g,'') && html.includes(tag),file+' recordings');
   }
 }

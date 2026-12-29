@@ -1,10 +1,37 @@
 const assert = require('node:assert/strict');
 const pw = require('playwright');
 const serve = require('./server.cjs');
+const {pathToFileURL} = require('node:url');
+
+async function checkLocalFamily(browser) {
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(() => {
+      window.played = [];
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function(){
+        if (!this.src.startsWith('blob:')) return Promise.reject(new DOMException('Local MP3 blocked','NotSupportedError'));
+        this.addEventListener('ended',()=>played.push(document.querySelector('#word').textContent),{once:true});
+        return play.call(this);
+      };
+    });
+    await page.goto(pathToFileURL('class2-finger-family.html').href);
+    const words = await page.evaluate(()=>LESSONS.map(item=>item.word));
+    for (let i=0; i<words.length; i++){
+      await page.locator('#chips button').nth(i).click();
+      await page.waitForFunction(n=>played.length===n,i+1,{timeout:5000});
+    }
+    await page.click('#all');
+    await page.waitForFunction(n=>played.length===2*n,words.length,{timeout:40000});
+    assert.deepEqual(await page.evaluate(()=>played),words.concat(words));
+    console.log('Local Finger Family: all 10 taps and continuous playback OK');
+  } finally { await page.close(); }
+}
 
 async function run(engine, url) {
   const browser = await pw[engine].launch(engine === 'chromium' ? {channel:'chrome'} : {});
   try {
+    if (engine === 'chromium') await checkLocalFamily(browser);
     const context = await browser.newContext({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce'});
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -21,6 +48,9 @@ async function run(engine, url) {
     await page.click('#start');
     assert.equal(await page.innerText('#word'),'daddy');
     await page.tap('#next');
+    assert.equal(await page.locator('#art').evaluate(art=>art.getAnimations({subtree:true}).length),0);
+    await page.waitForSelector('#chips .heard');
+    assert.equal(await page.innerText('#heardCount'),'已听 1/10');
     await page.click('.back');
     assert.match(await page.innerText('#intro'),/mommy/);
     await page.click('#classes button:first-child');
@@ -62,16 +92,16 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v18')).keys()) {
+      for (const link of await (await caches.open('word-video-v20')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
         const words = [...html.matchAll(/\bword:\s*"([^"]+)"/g)].map(m=>m[1]);
-        const pack = await (await fetch(info.pack)).arrayBuffer();
+        const pack = info.pack ? await (await fetch(info.pack)).arrayBuffer() : null;
         let offset = 0;
         info.first.forEach((s,i)=>files.set(words[i],Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer));
         info.sizes.forEach((size,i)=>{
-          files.set(words[i+2],pack.slice(offset,offset+size));
+          files.set(words[i+info.first.length],pack.slice(offset,offset+size));
           offset+=size;
         });
       }

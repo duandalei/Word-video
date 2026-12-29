@@ -15,7 +15,7 @@
       }
     }, {rootMargin:'80px 0px'});
     covers.forEach(image => observer.observe(image));
-  } else covers.forEach(reveal);
+  }
   const filters = $('filters');
   const classes = $('classes');
   let books, classId = '1';
@@ -31,7 +31,13 @@
   };
   function filter(label) {
     for (const button of filters.children) button.setAttribute('aria-pressed', button.textContent === label);
-    allBooks.forEach(book => { book.hidden = !books.includes(book) || (label !== '全部' && book.dataset.group !== label); });
+    for (const book of allBooks) {
+      book.hidden = !books.includes(book) || (label !== '全部' && book.dataset.group !== label);
+      if (!book.hidden && !('IntersectionObserver' in window)) {
+        const cover = book.querySelector('img[data-src]');
+        if (cover) reveal(cover);
+      }
+    }
   }
   filters.onclick = event => {
     if (!event.target.matches('button')) return;
@@ -81,7 +87,7 @@
   if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
   navigator.serviceWorker.ready.then(reg => {
     save.hidden = false;
-    save.textContent = '离线下载 · 3.6 MB';
+    save.textContent = '离线下载 · 约 7.5 MB';
     save.onclick = () => {
       const channel = new MessageChannel();
       save.disabled = true;

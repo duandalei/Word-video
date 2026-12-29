@@ -14,7 +14,7 @@
       <button id="play"></button>
       <button id="next" aria-label="下一个">${icon('M9 5l7 7-7 7')}</button>
     </div>
-    <div class="bar"><h2>本课单词</h2><button id="all" aria-pressed="false"></button></div>
+    <div class="bar"><h2>本课单词 <small id="heardCount"></small></h2><button id="all" aria-pressed="false"></button></div>
     <nav id="chips" aria-label="选择单词"></nav>`;
   const key = 'wv:' + location.pathname.split('/').pop();
   const classId = document.body.dataset.class || '1';
@@ -50,6 +50,7 @@
   };
   function report(value) {
     state = value;
+    if (['idle','blocked','error'].includes(value)) actor?.stop?.();
     $('switchAudio').hidden = !reader.switchMode;
     const error = value === 'error' || value === 'blocked';
     if (error) continuous(false);
@@ -60,8 +61,13 @@
     $('card').classList.toggle('playing', value === 'playing');
   }
 
+  function updateCount() {
+    $('heardCount').textContent = '已听 ' + learned.size + '/' + LESSONS.length;
+  }
+  updateCount();
   function finish() {
     learned.add(LESSONS[index].word);
+    updateCount();
     chips.children[index].classList.add('heard');
     save();
     if (auto && index + 1 < LESSONS.length) {

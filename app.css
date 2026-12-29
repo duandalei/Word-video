@@ -315,3 +315,16 @@ h2{font-size:25px}
 #classes{display:flex;gap:4px;padding:4px;background:var(--wash);border-radius:28px;margin:0 auto 16px;max-width:400px}
 #classes button{flex:1;border-radius:24px;color:var(--muted)}
 #classes [aria-pressed=true]{background:var(--blue);color:var(--bg)}
+
+#heardCount{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+#chips .heard::after{content:none}
+#chips .heard span{color:transparent;position:relative}
+#chips .heard span::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--blue)}
+@media(prefers-reduced-motion:no-preference){
+  #chips button{transition:background-color .2s,border-color .2s,color .2s}
+  #chips .heard span::after{animation:heardCheck .32s ease-out}
+  @keyframes heardCheck{from{transform:scale(.6)}65%{transform:scale(1.2)}}
+}
+@media(max-height:500px) and (min-width:510px){
+  #chips .heard::after{content:"✓";color:var(--blue)}
+}
