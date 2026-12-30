@@ -87,13 +87,43 @@
       rect(18,150,273,18,'url(#water)');
   }
 
+  function pet(cat){
+    const fur=cat?'#ffac43':'#e99951', brown='#934527';
+    const ears=cat?path('M60 137L55 36Q55 22 69 30L146 79M260 137L265 36Q265 22 251 30L174 79',fur)+
+      path('M73 108L70 49L120 84M247 108L250 49L200 84',coral):
+      part('ears',[82,238].map(x=>oval(x,140,47,brown,79)).join(''));
+    return stars+part('pet',ears+oval(160,156,107,fur,94)+
+      (cat?[135,160,185].map(x=>line('M'+x+' 73v18','#d46a26',11)).join(''):oval(115,143,37,brown,43))+
+      [116,204].map(x=>part('eye',oval(x,146,10,dark,14)+oval(x-3,141,4,cream))).join('')+
+      (cat?line('M83 180l-47 -8M83 193l-45 9M237 180l47 -8M237 193l45 9',dark,4):
+        rect(145,190,30,41,coral,15))+
+      oval(139,187,29,cream,22)+oval(181,187,29,cream,22)+
+      path('M143 174Q160 163 177 174Q160 201 143 174',cat?coral:dark)+
+      line('M160 184Q150 204 133 193M160 184Q170 204 187 193',dark,4));
+  }
+  function outdoors(word){
+    const sky=rect(-500,-200,1320,600,'url(#sky)')+oval(266,54,27,gold);
+    if(word==='chimney')return sky+
+      part('smoke',oval(158,77,14,'white')+oval(172,53,19,'white')+oval(198,35,23,'white'))+
+      rect(107,113,106,127,'#ca5037')+
+      line('M108 150h104M108 185h104M160 123v27M134 150v35M186 150v35M160 185v34','#ffab78',5)+
+      rect(91,96,138,31,'#96392e')+rect(91,96,138,21,'#f6744b')+
+      path('M-500 218H820V400H-500','#406587')+rect(-500,208,1320,17,'#548bad');
+    return sky+oval(160,345,530,'#abd96c',153)+oval(160,246,125,'#80be57',18)+
+      part('grass',[-3,-2,-1,0,1,2,3].map(i=>
+        `<g transform="translate(${160+i*22} 245) rotate(${i*15}) scale(1 ${1-Math.abs(i)*.1})">`+
+        path('M-15 0Q-32 -96 11 -186Q3 -104 18 0',i%2?'#238d52':'#40b242')+
+        line('M0 -5Q-9 -55 1 -112','#91de5c',5)+'</g>').join(''));
+  }
   window.paintScene=(root,item)=>{
     const stage=root.parentElement, word=item.word;
     const person=['daddy','mommy','brother','sister','baby'].includes(word);
     stage.dataset.kind=person?'gesture':word==='finger'?'anatomy':'object';
     stage.dataset.word=word;
     stage.style.setProperty('--wash-hue',person?40:185);
-    const scene=person?portrait(item):word==='finger'?finger():room(word);
+    const scene=person?portrait(item):word==='finger'?finger():
+      ['cat','dog'].includes(word)?pet(word==='cat'):
+      ['grass','chimney'].includes(word)?outdoors(word):room(word);
     root.innerHTML=`<svg viewBox="0 0 320 300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs>${defs}</defs>${scene}</svg>`;
     const motions=[];
     function stop(){
@@ -122,6 +152,14 @@
       }else if(word==='finger'){
         move('pointer',['none','translateX(-15px)','none'],610,2);
         move('rays',['none','scale(1.25)','none'],610,2);
+      }else if(word==='dog'||word==='cat'){
+        move('pet',['none','rotate(-9deg)','rotate(6deg)','none'],1350);
+        move('eye',['none','scaleY(.08)','none'],240);
+        if(word==='dog')move('ears',['none','translateY(-13px)','none'],450,3);
+      }else if(word==='chimney'){
+        move('smoke',['none','translate(18px,-23px) scale(1.12)','none'],1600);
+      }else if(word==='grass'){
+        move('grass',['none','skewX(9deg)','skewX(-7deg)','none'],1400,1,'center bottom');
       }else if(word==='bedroom'){
         move('blanket',['none','scaleY(1.09)','none'],1600,1,'center bottom');
         move('dream',['none','translate(8px,-16px)','none'],1600);

@@ -80,8 +80,8 @@ const serve = require('./server.cjs');
     await page.click('#start');
     await page.locator('#chips button').last().click();
     await page.waitForSelector('#chips button:last-child.heard');
-    assert.equal(await page.innerText('#word'),'bathroom');
-    assert.equal(await page.locator('#art .duck').count(),1);
+    assert.equal(await page.innerText('#word'),'grass');
+    assert.equal(await page.locator('#art .grass').count(),1);
     console.log('Cache migration, class 2 download, offline restart and last recording OK');
   } finally {await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

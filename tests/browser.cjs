@@ -24,7 +24,7 @@ async function checkLocalFamily(browser) {
     await page.click('#all');
     await page.waitForFunction(n=>played.length===2*n,words.length,{timeout:40000});
     assert.deepEqual(await page.evaluate(()=>played),words.concat(words));
-    console.log('Local Finger Family: all 10 taps and continuous playback OK');
+    console.log('Local Finger Family: all 14 taps and continuous playback OK');
   } finally { await page.close(); }
 }
 
@@ -50,7 +50,7 @@ async function run(engine, url) {
     await page.tap('#next');
     assert.equal(await page.locator('#art').evaluate(art=>art.getAnimations({subtree:true}).length),0);
     await page.waitForSelector('#chips .heard');
-    assert.equal(await page.innerText('#heardCount'),'已听 1/10');
+    assert.equal(await page.innerText('#heardCount'),'已听 1/14');
     await page.click('.back');
     assert.match(await page.innerText('#intro'),/mommy/);
     await page.click('#classes button:first-child');
@@ -92,7 +92,7 @@ async function run(engine, url) {
     await context.setOffline(false);
     const stats = await page.evaluate(async () => {
       const files = new Map();
-      for (const link of await (await caches.open('word-video-v23')).keys()) {
+      for (const link of await (await caches.open('word-video-v24')).keys()) {
         if (!link.url.endsWith('.html') || link.url.endsWith('index.html')) continue;
         const html = await (await fetch(link)).text();
         const info = JSON.parse(html.match(/id="recordings">(.*?)<\/script>/)[1]);
@@ -122,7 +122,7 @@ async function run(engine, url) {
       return [measurements.length,...[0,1,2,3].map(i=>[Math.min(...measurements.map(m=>m[i])),Math.max(...measurements.map(m=>m[i]))])];
     });
     console.log(engine,'audio count, duration, peak, RMS dB, onset',stats);
-    assert.equal(stats[0],288);
+    assert.equal(stats[0],292);
     for (const [width,height] of [[320,568],[375,667],[390,844],[568,320],[844,390],[1280,800]]) {
       await page.emulateMedia({colorScheme:width===320 ? 'dark' : 'light'});
       await page.setViewportSize({width,height});
@@ -148,7 +148,7 @@ async function run(engine, url) {
         });
       }
       console.log(engine,width,n,'layouts OK');
-      assert.equal(n,295);
+      assert.equal(n,299);
     }
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.setViewportSize({width:390,height:844});
@@ -195,7 +195,7 @@ async function run(engine, url) {
       });
       for(const kind of kinds)totals[kind]=(totals[kind]||0)+1;
     }
-    assert.equal(Object.values(totals).reduce((a,b)=>a+b),295);
+    assert.equal(Object.values(totals).reduce((a,b)=>a+b),299);
     console.log(engine,'offline artwork and full motion OK',totals);
     assert.deepEqual(errors,[]);
     assert(requests.every(x=>x.startsWith(url)));
